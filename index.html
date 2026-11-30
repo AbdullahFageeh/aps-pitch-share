@@ -35,7 +35,7 @@ a{color:inherit}
 .brand svg{width:28px}
 .pill{display:inline-flex;align-items:center;gap:.4rem;border:3px solid var(--ink);border-radius:999px;background:var(--saffron);color:var(--ink);padding:8px 16px;min-height:44px;cursor:pointer;font:inherit;font-weight:800;text-decoration:none;box-shadow:4px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s}
 .pill:hover{transform:translate(-2px,-2px);box-shadow:6px 7px 0 var(--ink)}
-.pill.alt{background:#fff}.pill.sage{background:var(--sage);color:#fff}.pill.rose{background:var(--rose);color:#fff}
+.pill.alt{background:#fff;color:var(--ink)!important}.pill.sage{background:var(--sage);color:#fff!important}.pill.rose{background:var(--rose);color:#fff!important}
 .lang{min-width:46px;justify-content:center;padding:8px 10px}
 nav.jump{display:flex;gap:.4rem;flex-wrap:wrap}
 nav.jump a{font-weight:700;text-decoration:none;padding:6px 10px;border-radius:999px}
@@ -137,9 +137,9 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 @media (max-width:820px){.split{grid-template-columns:1fr}nav.jump{display:none}.star,.star2,.squig{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* Sticker text: light-blue/purple blend, high contrast */
-.sticker h3 { color: #5b4bd6 !important; }
-.sticker p { color: #4f46e5 !important; opacity: 1 !important; font-weight: 600; }
-.sticker .tag { color: #6a5cff !important; }
+.sticker h3 { color: #4c3fd6 !important; text-shadow: none !important; }
+.sticker p { color: #3f37c9 !important; opacity: 1 !important; font-weight: 700 !important; text-shadow: none !important; }
+.sticker .tag, .sticker small, .sticker figcaption { color: #4338ca !important; opacity: 1 !important; }
 /* Post/quote text: solid dark ink, easier to read */
 .qcard blockquote, .q-big, .sticker p, .person p, .note, .sub,
 .q-src, .mut {
@@ -147,7 +147,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 }
 .q-src, .mut { opacity: .92 !important; }
 .sticker p, .person p, .note, .sub { opacity: .97 !important; }
-body { color: var(--ink) !important; }
+body, p, li, blockquote, .q-big, .note, .sub, .sticker, .sticker * { color: var(--ink) !important; }
 </style>
 </head>
 <body>
@@ -262,7 +262,7 @@ en:{
  kicker:"Education · Research · Healing",
  hero_t:"Ancient wisdom meets <mark>new science</mark> of healing.",
  hero_s:"Bridging Arab communities and psychedelic science through ethical, culturally attuned education, research, training and community support.",
- cta_vol:"Volunteer with us", cta_don:"Support the fund",
+ cta_vol:"Join the volunteer circle", cta_don:"Support the training fund",
  about_h:"Who we are",
  about_p0:"The Arab Psychedelic Society began as an Instagram community started by its Saudi founder in Riyadh. It has grown into a network of Arab psychologists, doctors, researchers and mental-health professionals working to bring psychedelic science to the Arab region responsibly.",
  about_p1:"The Arab Psychedelic Society is fiscally sponsored by <strong>The Nowak Society</strong>, a 501(c)(3) non-profit based in Colorado.",
@@ -301,7 +301,7 @@ ar:{
  kicker:"تعليم · بحث · شفاء",
  hero_t:"حكمة الأوّلين تلتقي <mark>بالعلم الحديث</mark> للشفاء.",
  hero_s:"نبني جسرًا بين المجتمعات العربية وعلوم السايكيدليك عبر التعليم والبحث والتدريب والدعم المجتمعي بأسلوب أخلاقي يراعي ثقافتنا.",
- cta_vol:"تطوّع معنا", cta_don:"ادعم الصندوق",
+ cta_vol:"انضم لدائرة المتطوعين", cta_don:"ادعم صندوق التدريب",
  about_h:"من نحن",
  about_p0:"بدأت الجمعية كمجتمع على إنستغرام أسسته مؤسستها السعودية في الرياض، ثم أصبحت شبكة من الأخصائيين النفسيين والأطباء والباحثين العرب يعملون على إيصال علوم السايكيدليك إلى المنطقة العربية بمسؤولية.",
  about_p1:"الجمعية تحت الرعاية المالية لـ <strong>The Nowak Society</strong>، وهي منظمة غير ربحية في ولاية كولورادو.",
@@ -388,11 +388,11 @@ showQ(0); restart();
 let playing=false;
 const audio=$('#bg-music'); audio.loop=true; audio.volume=.55;
 function syncPlayer(){ const pl=$('#player'); pl.hidden=!playing; $('#sound-toggle').setAttribute('aria-pressed',playing); render(); }
-async function startMusic(){ try { await audio.play(); playing=true; } catch(e){ playing=false; } syncPlayer(); }
+async function startMusic(){ try { audio.muted=false; await audio.play(); playing=true; } catch(e){ try { audio.muted=true; await audio.play(); playing=false; } catch(e2){ playing=false; } } syncPlayer(); }
 function stopMusic(){ audio.pause(); playing=false; syncPlayer(); }
 $('#sound-toggle').onclick=()=>{ playing ? stopMusic() : startMusic(); };
 let kicked=false;
-function kickMusic(){ if(playing||kicked) return; kicked=true; startMusic(); }
+function kickMusic(){ if(playing||kicked) return; kicked=true; audio.muted=false; startMusic(); }
 ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev,kickMusic,{once:true,passive:true}));
 window.addEventListener('load',startMusic,{once:true});
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
