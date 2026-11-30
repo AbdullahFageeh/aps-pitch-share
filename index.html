@@ -136,6 +136,10 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 @media (max-width:820px){.split{grid-template-columns:1fr}nav.jump{display:none}.star,.star2,.squig{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Sticker text: light-blue/purple blend, high contrast */
+.sticker h3 { color: #5b4bd6 !important; }
+.sticker p { color: #4f46e5 !important; opacity: 1 !important; font-weight: 600; }
+.sticker .tag { color: #6a5cff !important; }
 /* Post/quote text: solid dark ink, easier to read */
 .qcard blockquote, .q-big, .sticker p, .person p, .note, .sub,
 .q-src, .mut {
@@ -238,7 +242,8 @@ body { color: var(--ink) !important; }
 </section>
 
 <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-controls="player"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label"></span></button>
-<!-- Music: official Spotify embed of "Nafas" by Seera & El Waili (2024), https://open.spotify.com/track/2Btno75FFpfIMwzcGhXlKx. Embedded, not hosted: no audio file is copied. Loaded only when the visitor opens the player. -->
+<!-- Music: calm oud by Andy R. Jordan, Wikimedia Commons, CC BY-SA 3.0. Attribution: https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3 -->
+<audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Oud_music_by_Andy_R._Jordan_1V2_long.mp3" loop preload="auto" playsinline></audio>
 <div class="player" id="player" hidden><p data-i="player_note"></p></div>
 
 <footer class="ft">
@@ -246,7 +251,6 @@ body { color: var(--ink) !important; }
  <ul class="vals"><li data-i="v1"></li><li data-i="v2"></li><li data-i="v3"></li></ul>
  <p class="mut" data-i-html="contact"></p>
  <p class="mut" data-i-html="legal"></p>
- <p class="mut" data-i="music_credit"></p>
 </footer>
 
 <script>
@@ -274,22 +278,22 @@ en:{
  t1_n:"Haya Al-Hejailan", t1_r:"Founder. "+PH("photo + bio"),
  t2_n:"Dr. Nat Rustom", t2_r:"Co-founder; Lebanese clinical psychologist and researcher. "+PH("photo"),
  t3_n:"Noor Ramadhan", t3_r:"Co-founder; trauma-informed breathwork facilitator. "+PH("photo"),
- inv_h:"Volunteer with us",
- inv_p:"We're looking for volunteers to help with "+PH("roles from the volunteer form")+".",
- inv_l1:PH("Role 1, e.g. content &amp; translation"), inv_l2:PH("Role 2, e.g. design &amp; social"), inv_l3:PH("Role 3, e.g. events &amp; community"),
- inv_btn:"Apply to volunteer "+PH("form link"),
- don_h:"Train therapists for the Arab region",
- don_p:"Our campaign funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
- don_of:"raised of a <strong>$20,000</strong> goal "+PH("live figure from FundRazr"),
- don_btn:"Donate on FundRazr",
+ inv_h:"Join our volunteer circle",
+ inv_p:"Bring your skills to education and community work across the Arab world — choose a role in the volunteer form.",
+ inv_l1:PH("Content &amp; translation"), inv_l2:PH("Design &amp; social media"), inv_l3:PH("Events &amp; community"),
+ inv_btn:"Become a volunteer "+PH("form link"),
+ don_h:"Train therapists for Arab communities",
+ don_p:"Your donation funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
+ don_of:"raised toward our <strong>$20,000</strong> goal "+PH("live total from FundRazr"),
+ don_btn:"Support the training fund",
  safety:"<strong>Education, not medical advice.</strong> Psychedelic-assisted therapy is still being studied and is not legal everywhere. We don't provide or encourage use of substances. Always talk to a qualified professional. "+PH("legal wording to be confirmed by the Society"),
  foot:"Healing, held with care.",
  v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
  contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official email")+" · Instagram <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a>"+" · Substack "+PH("link"),
  legal:"This site provides education only and is not medical advice.",
- music_credit:"Music: “Nafas” by Seera & El Waili, via the official Spotify player.",
- player_note:"Seera · “Nafas” (نفس), with El Waili. Press play in the player.",
- sound_on:"Close player", sound_off:"Listen: Seera · Nafas", lang:"ع"
+ 
+ player_note:"Calm oud by Andy R. Jordan · Wikimedia Commons · CC BY-SA 3.0 · loops until you pause.",
+ sound_on:"Pause music", sound_off:"Play: calm oud", lang:"ع"
 },
 ar:{
  draft:"مسودة غير منشورة. نموذج مقترح للمراجعة فقط. العلامات الصفراء تحتاج تأكيدًا من الجمعية. "+PH("الاسم بالعربية: بانتظار تأكيد Arab Psychedelic Society"),
@@ -313,22 +317,22 @@ ar:{
  t1_n:"هيا الحجيلان", t1_r:"المؤسِّسة. "+PH("صورة + نبذة"),
  t2_n:"د. نات رستم", t2_r:"شريك مؤسس؛ أخصائي نفسي إكلينيكي وباحث لبناني. "+PH("صورة"),
  t3_n:"نور رمضان", t3_r:"شريكة مؤسسة؛ ميسّرة تنفّس واعٍ بمنهج يراعي الصدمات. "+PH("صورة"),
- inv_h:"تطوّع معنا",
- inv_p:"نرحّب بالمتطوعين في "+PH("الأدوار من نموذج التطوع")+".",
- inv_l1:PH("الدور ١، مثل المحتوى والترجمة"), inv_l2:PH("الدور ٢، مثل التصميم والتواصل"), inv_l3:PH("الدور ٣، مثل الفعاليات والمجتمع"),
- inv_btn:"قدّم طلب التطوع "+PH("رابط النموذج"),
- don_h:"ندرّب معالجين للمنطقة العربية",
- don_p:"تموّل حملتنا تدريبًا كاملًا على العلاج بمساعدة MDMA لـ ١٨ معالجًا يخدمون المجتمعات العربية.",
- don_of:"جُمعت من هدف <strong>$20,000</strong> "+PH("الرقم المباشر من FundRazr"),
- don_btn:"تبرّع عبر FundRazr",
+ inv_h:"انضم إلى دائرة المتطوعين",
+ inv_p:"شارك بمهاراتك في التعليم والعمل المجتمعي عبر العالم العربي — اختر دورك في نموذج التطوع.",
+ inv_l1:PH("المحتوى والترجمة"), inv_l2:PH("التصميم ووسائل التواصل"), inv_l3:PH("الفعاليات والمجتمع"),
+ inv_btn:"كن متطوعًا "+PH("رابط النموذج"),
+ don_h:"ندرّب معالجين للمجتمعات العربية",
+ don_p:"تبرعك يموّل تدريبًا كاملًا على العلاج بمساعدة MDMA لـ ١٨ معالجًا يخدمون المجتمعات العربية.",
+ don_of:"جُمعت نحو هدف <strong>$20,000</strong> "+PH("الرقم المباشر من FundRazr"),
+ don_btn:"ادعم صندوق التدريب",
  safety:"<strong>تعليم، لا استشارة طبية.</strong> العلاج بمساعدة السايكيدليك ما زال قيد الدراسة وليس قانونيًا في كل مكان. لا نوفّر أي مواد ولا نشجع على تعاطيها. استشر دائمًا مختصًا مؤهلًا. "+PH("الصياغة القانونية تحتاج تأكيد الجمعية"),
  foot:"شفاءٌ يُحمَل بعناية.",
  v1:"أخلاقي", v2:"يراعي ثقافتنا", v3:"مبني على الأدلة",
  contact:"© <span dir=\"ltr\">Arab Psychedelic Society</span> · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام <a dir=\"ltr\" href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a>"+" · Substack "+PH("الرابط"),
  legal:"هذا الموقع للتعليم فقط وليس استشارة طبية.",
- music_credit:"الموسيقى: «نفس» لفرقة سيرة مع El Waili، عبر مشغّل Spotify الرسمي.",
- player_note:"سيرة · «نفس» مع El Waili. اضغط تشغيل داخل المشغّل.",
- sound_on:"أغلق المشغّل", sound_off:"استمع: سيرة · نفس", lang:"EN"
+ 
+ player_note:"عود هادئ لـ Andy R. Jordan · ويكيميديا كومنز · CC BY-SA 3.0 · يتكرر حتى توقفه.",
+ sound_on:"إيقاف الموسيقى مؤقتًا", sound_off:"تشغيل: عود هادئ", lang:"EN"
 }};
 
 /* Quotes: every one checked against a source (URL in the comment above each). */
@@ -379,14 +383,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function restart(){clearInterval(timer); if(!reduce) timer=setInterval(()=>showQ(qi+1),8000);}
 showQ(0); restart();
 
-/* Music: official Spotify embed, created only when opened (off by default), removed on close so playback stops. */
+/* Music: calm oud (Wikimedia Commons, CC BY-SA 3.0) loops until paused.
+   Autoplay is attempted; Brave/policies may require one interaction, handled below. */
 let playing=false;
-const SPOTIFY='https://open.spotify.com/embed/track/2Btno75FFpfIMwzcGhXlKx?utm_source=generator&theme=0';
-$('#sound-toggle').onclick=e=>{
- playing=!playing; const pl=$('#player');
- if(playing){ const f=document.createElement('iframe'); f.src=SPOTIFY; f.title='Seera · Nafas on Spotify'; f.loading='lazy'; f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; pl.prepend(f); pl.hidden=false; }
- else { pl.querySelector('iframe')?.remove(); pl.hidden=true; }
- e.currentTarget.setAttribute('aria-pressed',playing); render(); };
+const audio=$('#bg-music'); audio.loop=true; audio.volume=.55;
+function syncPlayer(){ const pl=$('#player'); pl.hidden=!playing; $('#sound-toggle').setAttribute('aria-pressed',playing); render(); }
+async function startMusic(){ try { await audio.play(); playing=true; } catch(e){ playing=false; } syncPlayer(); }
+function stopMusic(){ audio.pause(); playing=false; syncPlayer(); }
+$('#sound-toggle').onclick=()=>{ playing ? stopMusic() : startMusic(); };
+let kicked=false;
+function kickMusic(){ if(playing||kicked) return; kicked=true; startMusic(); }
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev,kickMusic,{once:true,passive:true}));
+window.addEventListener('load',startMusic,{once:true});
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
 render();
 </script>
