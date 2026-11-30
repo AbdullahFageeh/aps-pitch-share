@@ -136,6 +136,9 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 @media (max-width:820px){.split{grid-template-columns:1fr}nav.jump{display:none}.star,.star2,.squig{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.soundtip{position:fixed;inset-inline-start:max(14px,env(safe-area-inset-left));bottom:calc(76px + env(safe-area-inset-bottom));z-index:21}
+.soundtip[hidden]{display:none}
+.soundtip button{border:3px solid var(--ink);border-radius:999px;background:var(--saffron);color:var(--ink);font:inherit;font-weight:800;padding:10px 16px;box-shadow:4px 5px 0 var(--ink);cursor:pointer}
 /* Sticker text: light-blue/purple blend, high contrast */
 .sticker h3 { color: #4c3fd6 !important; text-shadow: none !important; }
 .sticker p { color: #3f37c9 !important; opacity: 1 !important; font-weight: 700 !important; text-shadow: none !important; }
@@ -243,7 +246,8 @@ body, p, li, blockquote, .q-big, .note, .sub, .sticker, .sticker * { color: var(
 
 <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-controls="player"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label"></span></button>
 <!-- Music: calm oud by Andy R. Jordan, Wikimedia Commons, CC BY-SA 3.0. Attribution: https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3 -->
-<audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Oud_music_by_Andy_R._Jordan_1V2_long.mp3" loop preload="auto" playsinline></audio>
+<audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Oud_music_by_Andy_R._Jordan_1V2_long.mp3" loop preload="auto" muted playsinline></audio>
+<div class="soundtip" id="soundtip" role="status" hidden><button type="button" id="soundtip-btn">Tap for sound</button></div>
 <div class="player" id="player" hidden><p data-i="player_note"></p></div>
 
 <footer class="ft">
@@ -384,17 +388,30 @@ function restart(){clearInterval(timer); if(!reduce) timer=setInterval(()=>showQ
 showQ(0); restart();
 
 /* Music: calm oud (Wikimedia Commons, CC BY-SA 3.0) loops until paused.
-   Autoplay is attempted; Brave/policies may require one interaction, handled below. */
-let playing=false;
-const audio=$('#bg-music'); audio.loop=true; audio.volume=.55;
+   Browsers block audible autoplay, so we start MUTED immediately (allowed everywhere),
+   then unmute on the first tap/click/key --- Brave, Safari, Chrome and Firefox all allow this. */
+let playing=true;
+const audio=$('#bg-music'); audio.loop=true; audio.volume=.55; audio.muted=true;
+const tip=$('#soundtip');
 function syncPlayer(){ const pl=$('#player'); pl.hidden=!playing; $('#sound-toggle').setAttribute('aria-pressed',playing); render(); }
-async function startMusic(){ try { audio.muted=false; await audio.play(); playing=true; } catch(e){ try { audio.muted=true; await audio.play(); playing=false; } catch(e2){ playing=false; } } syncPlayer(); }
-function stopMusic(){ audio.pause(); playing=false; syncPlayer(); }
-$('#sound-toggle').onclick=()=>{ playing ? stopMusic() : startMusic(); };
-let kicked=false;
-function kickMusic(){ if(playing||kicked) return; kicked=true; audio.muted=false; startMusic(); }
-['pointerdown','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev,kickMusic,{once:true,passive:true}));
-window.addEventListener('load',startMusic,{once:true});
+function showTip(){ if(tip) tip.hidden=false; }
+function hideTip(){ if(tip) tip.hidden=true; }
+startMusic();
+async function startMusic(){
+  audio.muted=true;
+  try { await audio.play(); playing=true; showTip(); } catch(e){ playing=false; }
+  syncPlayer();
+}
+async function unmute(){
+  audio.muted=false;
+  try { await audio.play(); playing=true; } catch(e){ playing=false; }
+  hideTip(); syncPlayer();
+}
+function stopMusic(){ audio.pause(); playing=false; hideTip(); syncPlayer(); }
+$('#sound-toggle').onclick=()=>{ playing ? stopMusic() : unmute(); };
+if(tip){ tip.addEventListener('click',function(){ unmute(); },{once:true}); }
+function unMuteSafe(){ unmute(); }
+['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unmute,{once:true,passive:true}));
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
 render();
 </script>
