@@ -246,7 +246,7 @@ body, p, li, blockquote, .q-big, .note, .sub, .sticker, .sticker * { color: var(
 
 <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-controls="player"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label"></span></button>
 <!-- Music: calm oud by Andy R. Jordan, Wikimedia Commons, CC BY-SA 3.0. Attribution: https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3 -->
-<audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Oud_music_by_Andy_R._Jordan_1V2_long.mp3" loop preload="auto" muted playsinline></audio>
+<audio id="bg-music" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Oud_music_by_Andy_R._Jordan_1V2_long.mp3" loop autoplay muted playsinline></audio>
 <div class="soundtip" id="soundtip" role="status" hidden><button type="button" id="soundtip-btn">Tap for sound</button></div>
 <div class="player" id="player" hidden><p data-i="player_note"></p></div>
 
@@ -387,31 +387,31 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function restart(){clearInterval(timer); if(!reduce) timer=setInterval(()=>showQ(qi+1),8000);}
 showQ(0); restart();
 
-/* Music: calm oud (Wikimedia Commons, CC BY-SA 3.0) loops until paused.
-   Browsers block audible autoplay, so we start MUTED immediately (allowed everywhere),
-   then unmute on the first tap/click/key --- Brave, Safari, Chrome and Firefox all allow this. */
-let playing=true;
-const audio=$('#bg-music'); audio.loop=true; audio.volume=.55; audio.muted=true;
+/* Music: calm oud, starts the moment the page opens.
+   autoplay works when the browser allows sound for the site; if sound is blocked we
+   start muted and unmute on the very first tap/click/key (next to instant). */
+const audio=$('#bg-music');
+audio.loop=true; audio.volume=.55;
+let playing=false;
 const tip=$('#soundtip');
-function syncPlayer(){ const pl=$('#player'); pl.hidden=!playing; $('#sound-toggle').setAttribute('aria-pressed',playing); render(); }
+function syncPlayer(){ $('#player').hidden=!playing; $('#sound-toggle').setAttribute('aria-pressed',playing); render(); }
 function showTip(){ if(tip) tip.hidden=false; }
 function hideTip(){ if(tip) tip.hidden=true; }
-startMusic();
-async function startMusic(){
-  audio.muted=true;
-  try { await audio.play(); playing=true; showTip(); } catch(e){ playing=false; }
-  syncPlayer();
+function onPlay(){ playing=!audio.paused; if(playing && audio.muted){ showTip(); } else { hideTip(); } syncPlayer(); }
+audio.addEventListener('play',onPlay);
+audio.addEventListener('pause',onPlay);
+audio.muted=false;
+function begin(){
+  const pr=audio.play();
+  if(pr && pr.catch){ pr.catch(()=>{ audio.muted=true; const p2=audio.play(); if(p2&&p2.catch) p2.catch(()=>{}); }); }
 }
-async function unmute(){
-  audio.muted=false;
-  try { await audio.play(); playing=true; } catch(e){ playing=false; }
-  hideTip(); syncPlayer();
-}
-function stopMusic(){ audio.pause(); playing=false; hideTip(); syncPlayer(); }
-$('#sound-toggle').onclick=()=>{ playing ? stopMusic() : unmute(); };
-if(tip){ tip.addEventListener('click',function(){ unmute(); },{once:true}); }
-function unMuteSafe(){ unmute(); }
+begin();
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && audio.paused) begin(); });
+function unmute(){ audio.muted=false; begin(); }
+$('#sound-toggle').onclick=()=>{ audio.paused ? (audio.muted=false,begin()) : (audio.pause(),playing=false,syncPlayer()); };
+if(tip) tip.addEventListener('click',function(){ unmute(); },{once:true});
 ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unmute,{once:true,passive:true}));
+setTimeout(()=>{ if(audio.paused) showTip(); },1200);
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
 render();
 </script>
