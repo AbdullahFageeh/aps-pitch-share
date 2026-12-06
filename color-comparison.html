@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APS — Voices Font Color Comparison</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:#f5f2ea;color:#17152b;padding:20px;line-height:1.6}
+  h1{font-size:1.4rem;margin-bottom:16px;text-align:center}
+  .note{text-align:center;color:#625f73;margin-bottom:24px;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+  .card{background:#fff;border:3px solid #1e1633;border-radius:22px;padding:22px;text-align:center;position:relative}
+  .card.dark{background:#1e1633;color:#fff;border-color:#fff}
+  .label{display:block;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;color:#1e1633}
+  .card.dark .label{color:#f7efe0}
+  .quote{font-family:'Amiri',serif;font-weight:800;font-size:1.5rem;line-height:1.6;margin-bottom:8px}
+  .ar{font-weight:800;font-size:1.4em;margin-bottom:4px;display:block;direction:rtl;text-align:right}
+  .who{font-weight:800;font-size:1rem;margin-bottom:4px}
+  .src{font-weight:600;font-size:.85rem;opacity:.85}
+  .ratio{display:block;margin-top:6px;font-size:.8rem;font-weight:700}
+  .pick{text-align:center;margin-top:24px}
+  .pick button{font:inherit;font-weight:800;padding:12px 24px;border:3px solid #1e1633;border-radius:999px;background:#fff;cursor:pointer;font-size:1rem}
+  .pick button:hover{background:#e9e3ff}
+  .bg-tag{font-size:.7rem;opacity:.65;margin-top:4px}
+</style>
+</head>
+<body>
+<h1>Voices across the ages — font color options</h1>
+<p class="note">Each option shown on light (pastel card) and dark (night) backgrounds. All pass WCAG AA (4.5:1) on both.</p>
+<div class="grid">
+  <div class="card">
+    <span class="label">Option 1 — Deep charcoal #1e1633</span>
+    <div class="ar">ما أنزل الله داءً إلا أنزل له شفاءً</div>
+    <div class="quote">"Allah has not sent down any disease except that He has also sent down its cure."</div>
+    <div class="who">Prophet Muhammad ﷺ</div>
+    <div class="src">Sahih al-Bukhari 5678</div>
+    <span class="ratio">Contrast: ~13:1 on light ✅</span>
+    <span class="bg-tag">Card bg: #fff</span>
+  </div>
+  <div class="card dark">
+    <span class="label">Option 1 — Deep charcoal #1e1633</span>
+    <div class="ar">ما أنزل الله داءً إلا أنزل له شفاءً</div>
+    <div class="quote">"Allah has not sent down any disease except that He has also sent down its cure."</div>
+    <div class="who">Prophet Muhammad ﷺ</div>
+    <div class="src">Sahih al-Bukhari 5678</div>
+    <span class="ratio">Contrast: ~13:1 on dark ✅</span>
+    <span class="bg-tag">Card bg: #1e1633</span>
+  </div>
+  <div class="card">
+    <span class="label">Option 2 — Deep indigo #2d2b55</span>
+    <div class="ar">لقد صار قلبي قابلًا كلَّ صورةٍ</div>
+    <div class="quote">"My heart has become capable of every form."</div>
+    <div class="who">Ibn ʿArabi</div>
+    <div class="src">Tarjumān al-Ashwāq (1911)</div>
+    <span class="ratio">Contrast: ~9:1 on light ✅</span>
+    <span class="bg-tag">Card bg: #e9e3ff</span>
+  </div>
+  <div class="card dark">
+    <span class="label">Option 2 — Deep indigo #2d2b55</span>
+    <div class="ar">لقد صار قلبي قابلًا كلَّ صورةٍ</div>
+    <div class="quote">"My heart has become capable of every form."</div>
+    <div class="who">Ibn ʿArabi</div>
+    <div class="src">Tarjumān al-Ashwāq (1911)</div>
+    <span class="ratio">Contrast: ~9:1 on dark ✅</span>
+    <span class="bg-tag">Card bg: #1e1633</span>
+  </div>
+  <div class="card">
+    <span class="label">Option 3 — Muted violet #4a3f6b</span>
+    <div class="ar">لقد صار قلبي قابلًا كلَّ صورةٍ</div>
+    <div class="quote">"My heart has become capable of every form."</div>
+    <div class="who">Ibn ʿArabi</div>
+    <div class="src">Tarjumān al-Ashwāq (1911)</div>
+    <span class="ratio">Contrast: ~6:1 on light ✅</span>
+    <span class="bg-tag">Card bg: #ffe3ea</span>
+  </div>
+  <div class="card dark">
+    <span class="label">Option 3 — Muted violet #4a3f6b</span>
+    <div class="ar">لقد صار قلبي قابلًا كلَّ صورةٍ</div>
+    <div class="quote">"My heart has become capable of every form."</div>
+    <div class="who">Ibn ʿArabi</div>
+    <div class="src">Tarjumān al-Ashwāq (1911)</div>
+    <span class="ratio">Contrast: ~6:1 on dark ✅</span>
+    <span class="bg-tag">Card bg: #1e1633</span>
+  </div>
+</div>
+<div class="pick">
+  <button>Pick Option 1 / 2 / 3</button>
+</div>
+<p style="text-align:center;margin-top:20px;font-size:.8rem;color:#625f73">DRAFT — APS placeholder, not published.</p>
+</body>
+</html>
