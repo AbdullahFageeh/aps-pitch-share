@@ -98,8 +98,17 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:2rem}
 .person{text-align:center}
 .avatar{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:2.2rem;color:#fff;background:var(--c);box-shadow:6px 7px 0 var(--ink)}
+.avatar-img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink)}
 .person h3{font-weight:800;font-size:1.2rem}
 .person p{opacity:.8;font-size:.95rem}
+
+/* press & media */
+.press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:2rem}
+.press-card{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:18px;text-align:center;transition:transform .28s}
+.press-card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
+.press-card iframe{border-radius:16px;width:100%;height:152px}
+.press-title{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-top:10px}
+.press-src{display:block;font-size:.8rem;opacity:.7;margin-top:4px}
 
 /* volunteer + donate */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
@@ -194,8 +203,44 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <h2 data-i="team_h"></h2>
  <div class="team">
   <div class="person"><div class="avatar" style="--c:var(--violet)">HA</div><h3 data-i="t1_n"></h3><p data-i-html="t1_r"></p></div>
-  <div class="person"><div class="avatar" style="--c:var(--sage)">NR</div><h3 data-i="t2_n"></h3><p data-i-html="t2_r"></p></div>
-  <div class="person"><div class="avatar" style="--c:var(--rose)">NR</div><h3 data-i="t3_n"></h3><p data-i-html="t3_r"></p></div>
+  <div class="person"><img src="team/nat.jpg" alt="Nat" class="avatar-img"><h3 data-i="t2_n"></h3><p data-i-html="t2_r"></p></div>
+  <div class="person"><a href="https://www.instagram.com/noor.hussain.r/" target="_blank" rel="noopener"><img src="team/noor.jpg" alt="Noor" class="avatar-img"></a><h3 data-i="t3_n"></h3><p data-i-html="t3_r"></p></div>
+ </div>
+</section>
+
+<section class="sec" id="press">
+ <h2 data-i="press_h"></h2>
+ <div class="press-grid">
+  <div class="press-card embed-card">
+   <iframe src="https://open.spotify.com/embed/episode/4mv7w0xcFyuW2NSJbc1XFp" width="100%" height="152" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy"></iframe>
+  </div>
+  <div class="press-card embed-card">
+   <iframe src="https://www.youtube.com/embed/P7m0aXQfHp4" width="100%" height="152" frameborder="0" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://doubleblindmag.com/arab-psychedelic-society/" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_db1_t"></span>
+    <span class="press-src" data-i="press_db1_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://doubleblindmag.com/inside-the-arab-worlds-psychedelic-revival/" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_db2_t"></span>
+    <span class="press-src" data-i="press_db2_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://www.psychedelic-culture.net/noor-ramadhan" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_pc_t"></span>
+    <span class="press-src" data-i="press_pc_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://mdlbeast.com/performers/haya-alhejailan" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_mb_t"></span>
+    <span class="press-src" data-i="press_mb_s"></span>
+   </a>
+  </div>
  </div>
 </section>
 
@@ -212,7 +257,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
    <p data-i="don_p"></p>
    <div class="bar" role="img" aria-label="$1,730 of $20,000 raised"><span></span></div>
    <p><span class="big">$1,730</span> <span data-i-html="don_of"></span></p>
-   <p style="margin-top:1rem"><a class="pill rose" href="https://fundrazr.com/campaigns/82VTC8" target="_blank" rel="noopener" data-i="don_btn"></a></p>
+   <p style="margin-top:1rem"><a class="pill rose" href="https://fundrazr.com/profiles/arab-psychedelic-society" target="_blank" rel="noopener" data-i="don_btn"></a></p>
   </div>
  </div>
 </section>
@@ -266,8 +311,13 @@ en:{
  voices_h:"Voices across the ages",
  voices_p:"Healers, mystics and scientists on the soul, on suffering and on the long road back to wholeness.",
  voices_note:"Every quote is sourced (see the citation under each). The classical texts speak of healing and the inner journey, not of psychedelics.",
+ press_h:"Press & Media",
+ press_db1_t:"Arab Psychedelic Society", press_db1_s:"DoubleBlind",
+ press_db2_t:"Inside the Arab World's Psychedelic Revival", press_db2_s:"DoubleBlind",
+ press_pc_t:"Noor Ramadhan", press_pc_s:"Psychedelic Culture",
+ press_mb_t:"Haya Alhejailan", press_mb_s:"MDLBEAST",
  team_h:"Founders",
- t1_n:"Haya Al-Hejailan", t1_r:"Founder. "+PH("photo + bio"),
+ t1_n:"Haya Alhejailan", t1_r:"Founder. Source: <a href=\"https://mdlbeast.com/performers/haya-alhejailan\" target=\"_blank\" rel=\"noopener\">MDLBEAST</a>. "+PH("photo + bio from APS"),
  t2_n:"Dr. Nat Rustom", t2_r:"Co-founder; Lebanese clinical psychologist and researcher. "+PH("photo"),
  t3_n:"Noor Ramadhan", t3_r:"Co-founder; trauma-informed breathwork facilitator. "+PH("photo"),
  inv_h:"Volunteer with us",
@@ -278,13 +328,10 @@ en:{
  don_p:"Our campaign funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
  don_of:"raised of a <strong>$20,000</strong> goal "+PH("live figure from FundRazr"),
  don_btn:"Donate on FundRazr",
- safety:"<strong>Education, not medical advice.</strong> Psychedelic-assisted therapy is still being studied and is not legal everywhere. We don't provide or encourage use of substances. Always talk to a qualified professional. "+PH("legal wording to be confirmed by APS"),
- foot:"Healing, held with care.",
- v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
- contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram "+PH("@handle")+" · Substack "+PH("link"),
+ contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("link"),
  legal:"This site provides education only and is not medical advice.",
  music_credit:"Ambient sound: placeholder for a free track from YouTube Audio Library (replace src in <audio id=\"ambient-audio\">).",
- sound_on:"Sound on", sound_off:"Play ambient sound", lang:"ع"
+ sound_on:"Sound on", sound_off:"Play ambient sound", lang:"EN"
 },
 ar:{
  draft:"مسودة غير منشورة. نموذج مقترح للمراجعة فقط. العلامات الصفراء تحتاج تأكيدًا من الجمعية.",
@@ -304,6 +351,11 @@ ar:{
  voices_h:"أصوات عبر العصور",
  voices_p:"معالجون ومتصوفة وعلماء يتحدثون عن الروح والألم وطريق العودة إلى الاكتمال.",
  voices_note:"كل اقتباس موثّق المصدر (انظر تحته). النصوص التراثية تتحدث عن الشفاء والرحلة الداخلية، لا عن السايكيدليك.",
+ press_h:"الصحافة والإعلام",
+ press_db1_t:"الجمعية العربية للسايكيدليك", press_db1_s:"دابل بليند",
+ press_db2_t:"النهضة النفسية في العالم العربي", press_db2_s:"دابل بليند",
+ press_pc_t:"نور رمضان", press_pc_s:"ثقافة سايكديلية",
+ press_mb_t:"هيا الحجيلان", press_mb_s:"إم دي إل بيست",
  team_h:"المؤسسون",
  t1_n:"هيا الحجيلان", t1_r:"المؤسِّسة. "+PH("صورة + نبذة"),
  t2_n:"د. نات رستم", t2_r:"شريك مؤسس؛ أخصائي نفسي إكلينيكي وباحث لبناني. "+PH("صورة"),
@@ -319,7 +371,7 @@ ar:{
  safety:"<strong>تعليم، لا استشارة طبية.</strong> العلاج بمساعدة السايكيدليك ما زال قيد الدراسة وليس قانونيًا في كل مكان. لا نوفّر أي مواد ولا نشجع على تعاطيها. استشر دائمًا مختصًا مؤهلًا. "+PH("الصياغة القانونية تحتاج تأكيد الجمعية"),
  foot:"شفاءٌ يُحمَل بعناية.",
  v1:"أخلاقي", v2:"يراعي ثقافتنا", v3:"مبني على الأدلة",
- contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام "+PH("@الحساب")+" · Substack "+PH("الرابط"),
+ contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("الرابط"),
  legal:"هذا الموقع للتعليم فقط وليس استشارة طبية.",
  music_credit:"الصوت المحيطي: عنصر نائب لمسار مجاني من مكتبة صوت YouTube (استبدل src في <audio id=\"ambient-audio\">).",
  sound_on:"الصوت يعمل", sound_off:"شغّل الصوت المحيطي", lang:"EN"
