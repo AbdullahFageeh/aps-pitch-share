@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <!-- Design language adapted from Abdullah's Neo-Memphis reference (thick ink outlines, tilted floating stickers, pill buttons with hard shadows, sound pill). Palette shifted to dusk/desert for APS. -->
 <style>
-:root{--sand:#f7efe0;--ink:#1e1633;--violet:#6a4cff;--sage:#2fb39a;--rose:#ff6b8b;--saffron:#ffbf3c;--night:#1e1633}
+:root{--sand:#f7efe0;--ink:#1e1633;--violet:#6a4cff;--sage:#208572;--rose:#c35069;--saffron:#ffbf3c;--night:#1e1633}
 *{margin:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--sand);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:500;line-height:1.6;overflow-x:clip}
@@ -87,10 +87,10 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 .collage{columns:3 260px;column-gap:26px;margin-top:2rem}
 .qcard{break-inside:avoid;margin:0 0 26px;border:3px solid var(--ink);border-radius:22px;background:var(--bgc,#fff);padding:22px 22px 16px;transform:rotate(var(--r,0deg));animation:bob 6s ease-in-out infinite alternate;animation-delay:var(--d,0s);transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s}
 .qcard:hover{transform:rotate(0) scale(1.02);box-shadow:8px 10px 0 var(--ink)}
-.qcard blockquote{font-family:'Amiri',serif;font-size:1.28rem;line-height:1.5}
-.qcard .ar-line{display:block;direction:rtl;text-align:right;font-size:1.25em;margin-bottom:.4em}
-.qcard figcaption{margin-top:.8rem;font-weight:800;font-size:.85rem}
-.qcard figcaption small{display:block;font-weight:500;opacity:.7;font-size:.75rem}
+.qcard blockquote{font-family:'Amiri',serif;font-weight:800;font-size:1.5rem;line-height:1.6}
+.qcard .ar-line{display:block;direction:rtl;text-align:right;font-weight:800;font-size:1.4em;margin-bottom:.4em}
+.qcard figcaption{margin-top:.8rem;font-weight:800;font-size:1rem}
+.qcard figcaption small{display:block;font-weight:600;opacity:.85;font-size:.85rem}
 .era{display:inline-block;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-bottom:.7rem;background:#fff}
 .note{max-width:70ch;margin:1rem auto 0;text-align:center;font-size:.85rem;opacity:.75}
 
@@ -141,12 +141,12 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <div class="shapes" aria-hidden="true">
   <div class="shp ring"></div><div class="shp sun"></div>
   <svg class="shp star" viewBox="0 0 100 100"><g fill="#6a4cff" stroke="#1e1633" stroke-width="4"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#ffbf3c" stroke="#1e1633" stroke-width="4"/></svg>
-  <svg class="shp star2" viewBox="0 0 100 100"><g fill="#2fb39a" stroke="#1e1633" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
-  <svg class="shp squig" viewBox="0 0 140 40"><path d="M4 20 Q 21 2 38 20 T 72 20 T 106 20 T 136 20" fill="none" stroke="#ff6b8b" stroke-width="7" stroke-linecap="round"/></svg>
+  <svg class="shp star2" viewBox="0 0 100 100"><g fill="#208572" stroke="#1e1633" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+  <svg class="shp squig" viewBox="0 0 140 40"><path d="M4 20 Q 21 2 38 20 T 72 20 T 106 20 T 136 20" fill="none" stroke="#c35069" stroke-width="7" stroke-linecap="round"/></svg>
  </div>
 
  <header class="hd">
-  <a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#6a4cff" stroke="#1e1633" stroke-width="6"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg><span data-i="brand"></span></a>
+  <a class="brand" href="#top"><svg viewBox="0 0 128 128" aria-labelledby="sand-bloom-small-title sand-bloom-small-desc"><title id="sand-bloom-small-title">Sand &amp; Bloom — DRAFT placeholder logo</title><desc id="sand-bloom-small-desc">Educational content, not medical advice. Simplified Rub el Hizb and eye for header use; APS cultural and clinician approval is required before publication.</desc><defs><linearGradient id="sand-bloom-small-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5E6CA"/><stop offset="100%" stop-color="#D4A843"/></linearGradient></defs><rect width="128" height="128" rx="20" fill="#13112C"/><g fill="none" stroke="url(#sand-bloom-small-gradient)" stroke-width="6" stroke-linejoin="round"><rect x="23" y="23" width="82" height="82" rx="7"/><rect x="23" y="23" width="82" height="82" rx="7" transform="rotate(45 64 64)"/></g><path d="M29 64C43 42 85 42 99 64 85 86 43 86 29 64Z" fill="#13112C" stroke="#F5E6CA" stroke-width="5" stroke-linejoin="round"/><circle cx="64" cy="64" r="15" fill="#8B5CF6"/><circle cx="64" cy="64" r="5" fill="#F5E6CA"/></svg><span data-i="brand"></span></a>
   <nav class="jump" aria-label="Sections"><a href="#work" data-i="nav_work"></a><a href="#voices" data-i="nav_voices"></a><a href="#team" data-i="nav_team"></a><a href="#involved" data-i="nav_inv"></a></nav>
   <button class="pill lang" id="langbtn" type="button" aria-label="Switch language"></button>
  </header>
