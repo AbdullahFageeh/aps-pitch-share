@@ -20,6 +20,7 @@
 - **Live website:** <https://abdullahfageeh.github.io/aps-pitch-share/>
 - **Visual project board:** <https://abdullahfageeh.github.io/aps-pitch-share/project-board.html>
 - **Visual kit gallery:** <https://abdullahfageeh.github.io/aps-pitch-share/kit/>
+- **Posting timetable:** <https://abdullahfageeh.github.io/aps-pitch-share/kit/posting-timetable.html>
 - **CMS control panel:** <https://github.com/AbdullahFageeh/aps-control-panel> (private)
 - **Archived preview history:** [`archive/aps-preview`](https://github.com/AbdullahFageeh/aps-pitch-share/tree/archive/aps-preview)
 - **Volunteer application form:** <https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform>
