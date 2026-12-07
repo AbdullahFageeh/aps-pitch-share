@@ -18,6 +18,7 @@
 ### Links
 
 - **Live website:** <https://abdullahfageeh.github.io/aps-pitch-share/>
+- **Visual project board:** <https://abdullahfageeh.github.io/aps-pitch-share/project-board.html>
 - **CMS control panel:** <https://github.com/AbdullahFageeh/aps-control-panel> (private)
 - **Archived preview history:** [`archive/aps-preview`](https://github.com/AbdullahFageeh/aps-pitch-share/tree/archive/aps-preview)
 - **Volunteer application form:** <https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform>
@@ -69,6 +70,7 @@
 ├── kit/                       # Content, QA, fact-check, and pitch materials
 ├── dashboard.html             # Project status and deliverables board
 ├── showcase.html              # Visual project showcase
+├── project-board.html         # Full visual map of the project
 ├── logo-*.svg                 # Logo directions and brand assets
 ├── og-image.png               # Social sharing and project card image
 ├── .nojekyll                  # GitHub Pages configuration
