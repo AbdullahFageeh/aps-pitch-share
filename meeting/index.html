@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APS Meeting Pack — Everything Built, In One Place</title>
+<meta name="description" content="A meeting-ready visual overview of the Arab Psychedelic Society website, content kit, designs, and admin control panel built by Abdullah Fageeh.">
+<style>
+:root{
+  --ink:#17152b;--muted:#655f74;--paper:#f7f3ea;--card:#fffdf8;--line:#ded5c6;
+  --violet:#332d78;--violet-2:#6b5cc4;--yellow:#ffc629;--sage:#1d7a68;--rose:#b8455f;--sand:#e8c98d;
+  --shadow:0 18px 45px rgba(35,29,68,.10);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 22px 80px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
+.brand img{width:36px;height:36px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.nav a{text-decoration:none;padding:8px 11px;border-radius:9px;color:var(--violet)}
+.nav a:hover,.nav a:focus-visible{background:#ebe6f8;outline:none}
+.status{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#e7f3ee;color:#166a58;border:1px solid #bfe0d5;padding:7px 11px;border-radius:99px;white-space:nowrap}
+
+/* hero */
+.hero{padding:64px 0 12px;display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:end}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-2)}
+h1{font-family:Georgia,serif;font-size:clamp(44px,6.6vw,84px);line-height:.93;letter-spacing:-.055em;margin:16px 0 22px}
+h1 em{font-style:normal;color:var(--violet);box-shadow:inset 0 -.14em 0 var(--yellow)}
+.lede{font-family:Georgia,serif;font-size:20px;color:#4e4860;max-width:640px;margin:0}
+.hero-card{background:var(--violet);color:#fff;border-radius:26px;padding:22px;box-shadow:var(--shadow);transform:rotate(1.4deg)}
+.hero-card .label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f6dfae;margin-bottom:12px}
+.hero-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.hero-card dt{color:#cfc7ef}
+.hero-card dd{margin:0;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:14px;font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--violet);color:#fff;padding:13px 18px;border-radius:11px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--yellow);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover,.btn:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--yellow);outline:none}
+.btn.alt{background:#fff;color:var(--violet)}
+.btn.ghost{background:transparent;color:var(--violet);box-shadow:none;border-color:#cfc6e6}
+
+/* sections */
+section.block{margin-top:74px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+.section-head h2{font-family:Georgia,serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;margin:0;line-height:1}
+.section-head .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--violet-2);display:block;margin-bottom:8px}
+.section-head p{margin:0;max-width:420px;text-align:right;color:var(--muted);font-size:14px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+
+/* run sheet */
+.runsheet{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.run-row{display:grid;grid-template-columns:92px 1fr 210px 34px;gap:16px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);text-decoration:none}
+.run-row:last-child{border-bottom:0}
+.run-row:hover,.run-row:focus-visible{background:#fbf6e9;outline:none}
+.run-time{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--violet)}
+.run-what strong{display:block;font-size:16px}
+.run-what span{color:var(--muted);font-size:14px}
+.run-link{font-size:13px;font-weight:800;color:var(--violet);text-align:right}
+.run-arrow{font-size:18px;color:var(--violet-2);text-align:right}
+.run-row.total{background:#17152b;color:#fff}
+.run-row.total .run-time,.run-row.total .run-link,.run-row.total .run-arrow{color:#ffd66b}
+.run-row.total .run-what span{color:#cfc9dd}
+
+/* screens */
+.screens{display:grid;gap:14px}
+.screen{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(35,29,68,.06)}
+.screen .shot{border-bottom:1px solid var(--line);background:#ece7dc}
+.screen .shot img{width:100%;height:auto}
+.screen .cap{padding:14px 18px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.screen .cap b{font-size:15px}
+.screen .cap span{font-size:13px;color:var(--muted)}
+.screen .cap a{font-size:13px;font-weight:800;color:var(--violet);white-space:nowrap;text-decoration:none}
+.screen .cap a:hover{text-decoration:underline}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:1fr 1fr 1fr}
+.phone .shot img{aspect-ratio:390/600;object-fit:cover;object-position:top}
+
+/* feature list */
+.feature-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 10px 30px rgba(35,29,68,.05)}
+.feature-card h3{margin:0 0 14px;font-family:Georgia,serif;font-size:22px}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tick li{position:relative;padding-left:26px;font-size:14.5px;color:#3c3649}
+.tick li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:3px;background:var(--sage);box-shadow:0 0 0 3px #d8ebe5}
+.tick.warn li:before{background:var(--rose);box-shadow:0 0 0 3px #f6dde3}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(35,29,68,.05)}
+.tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:#e9f2ee;color:var(--sage);margin-bottom:13px}
+.tag.violet{background:#ece8fb;color:var(--violet)}
+.tag.amber{background:#fff1cf;color:#8f6310}
+.tag.rose{background:#fbe4e9;color:#9c2f47}
+.card h3{margin:0 0 8px;font-family:Georgia,serif;font-size:20px;line-height:1.15}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.card .go{margin-top:auto;font-size:13px;font-weight:800;color:var(--violet);text-decoration:none}
+.card .go:hover{text-decoration:underline}
+
+/* decisions */
+.decisions{counter-reset:d;display:grid;gap:10px}
+.decision{counter-increment:d;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+.decision:before{content:counter(d,decimal-leading-zero);position:absolute;left:18px;top:15px;font-family:Georgia,serif;font-size:20px;color:var(--violet)}
+.decision b{display:block;font-size:15.5px;margin-bottom:3px}
+.decision span{font-size:14px;color:var(--muted)}
+
+.note{background:#eeeafa;border-radius:16px;padding:16px 18px;color:#3a3366;font-size:14px;margin-top:16px}
+.note strong{color:var(--violet)}
+
+footer.foot{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:13px}
+footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .hero-card{transform:none;max-width:420px}
+  .two,.three,.grid,.split{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px 60px}
+  .hero{padding-top:38px}
+  .actions .btn{width:100%;justify-content:center}
+  .two,.three,.grid,.split{grid-template-columns:1fr}
+  .run-row{grid-template-columns:64px 1fr;gap:10px}
+  .run-link{display:none}
+  .run-arrow{display:none}
+  .section-head{display:block}
+  .section-head p{text-align:left;margin-top:8px}
+  .status{display:none}
+  footer.foot{display:block}
+}
+@media print{
+  .topbar,.actions,.nav{display:none}
+  body{background:#fff}
+  section.block{margin-top:28px}
+  .section-head{break-after:avoid}
+  .hero{padding-top:0}
+  .screen,.card,.run-row{break-inside:avoid;box-shadow:none}
+  a{text-decoration:none;color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><img src="../logo-sand-bloom-small.svg" alt=""> APS meeting pack</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#runsheet">Run sheet</a>
+      <a href="#website">Website</a>
+      <a href="#kit">Kit</a>
+      <a href="#designs">Designs</a>
+      <a href="#brand">Brand</a>
+      <a href="#cms">Control panel</a>
+      <a href="#decisions">Decisions</a>
+    </nav>
+    <span class="status">Draft · for APS review</span>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Arab Psychedelic Society · Meeting pack</div>
+      <h1>Everything I built for APS, <em>in one place.</em></h1>
+      <p class="lede">One page that shows the live bilingual website, the volunteer content kit, the posting plan, the social designs, the logo explorations, and the admin control panel — with a working link for each.</p>
+      <div class="actions">
+        <a class="btn" href="#runsheet">Start with the 35-minute run sheet →</a>
+        <a class="btn alt" href="https://abdullahfageeh.github.io/aps-pitch-share/" target="_blank" rel="noopener">Open the live website</a>
+        <a class="btn ghost" href="#cms">See the control panel</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="label">At a glance</div>
+      <dl>
+        <dt>Prepared by</dt><dd>Abdullah Fageeh</dd>
+        <dt>Date</dt><dd>7 December 2026</dd>
+        <dt>Live site</dt><dd>abdullahfageeh.github.io/aps-pitch-share</dd>
+        <dt>Languages</dt><dd>English + Arabic (RTL)</dd>
+        <dt>Content areas in CMS</dt><dd>9</dd>
+        <dt>Status</dt><dd>Draft for APS approval</dd>
+      </dl>
+    </aside>
+  </header>
+
+  <!-- 1. RUN SHEET -->
+  <section class="block" id="runsheet">
+    <div class="section-head">
+      <div><span class="num">01 / RUN SHEET</span><h2>How to walk APS through it</h2></div>
+      <p>Open this page in the meeting and follow the rows top to bottom. Each row opens the real thing.</p>
+    </div>
+    <div class="runsheet">
+      <a class="run-row" href="#website"><span class="run-time">0–5</span><span class="run-what"><strong>The live website</strong><span>Hero, mission, founders, press, research, watching, volunteer, donate</span></span><span class="run-link">Live site</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#website"><span class="run-time">5–9</span><span class="run-what"><strong>Arabic and mobile</strong><span>Same site, right-to-left, checked on a phone</span></span><span class="run-link">AR + mobile shots</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#kit"><span class="run-time">9–17</span><span class="run-what"><strong>The volunteer kit and posting plan</strong><span>Eight weeks, 24 posts, review owners, Arabic QA, fact-check</span></span><span class="run-link">Kit + timetable</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#designs"><span class="run-time">17–23</span><span class="run-what"><strong>The designed posts</strong><span>Yellow-and-purple FAQ card and the bilingual carousel cover</span></span><span class="run-link">Design gallery</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#brand"><span class="run-time">23–28</span><span class="run-what"><strong>The logo options</strong><span>Three placeholder marks and the colour comparison</span></span><span class="run-link">Brand pages</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#cms"><span class="run-time">28–35</span><span class="run-what"><strong>The admin control panel</strong><span>APS edits its own content without touching code</span></span><span class="run-link">Control panel</span><span class="run-arrow">→</span></a>
+      <a class="run-row" href="#decisions"><span class="run-time">35–45</span><span class="run-what"><strong>Decisions to take together</strong><span>Logo, clinician review, crisis lines, donations, hosting</span></span><span class="run-link">Decision list</span><span class="run-arrow">→</span></a>
+      <div class="run-row total"><span class="run-time">45 min</span><span class="run-what"><strong>Full meeting</strong><span>Can be compressed to 20 minutes by showing sections 1, 3 and 5 only.</span></span><span class="run-link">Short version</span><span class="run-arrow">→</span></div>
+    </div>
+  </section>
+
+  <!-- 2. WEBSITE -->
+  <section class="block" id="website">
+    <div class="section-head">
+      <div><span class="num">02 / THE WEBSITE</span><h2>A live, bilingual APS website</h2></div>
+      <p>Public, mobile-friendly, and already online. Every section below can be opened on the live link.</p>
+    </div>
+
+    <div class="screens two">
+      <figure class="screen" style="margin:0">
+        <div class="shot"><img src="shots/site-hero.jpg" alt="English homepage of the APS website with the headline Ancient wisdom meets new science of healing" loading="lazy"></div>
+        <figcaption class="cap"><b>English homepage</b><a href="https://abdullahfageeh.github.io/aps-pitch-share/" target="_blank" rel="noopener">Open live →</a></figcaption>
+      </figure>
+      <figure class="screen" style="margin:0">
+        <div class="shot"><img src="shots/site-ar-hero.jpg" alt="Arabic right-to-left homepage of the APS website" loading="lazy"></div>
+        <figcaption class="cap"><b>Arabic homepage (RTL)</b><a href="https://abdullahfageeh.github.io/aps-pitch-share/" target="_blank" rel="noopener">Open live →</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="split" style="margin-top:16px">
+      <div class="feature-card">
+        <h3>What is on the site</h3>
+        <ul class="tick">
+          <li>Hero with one clear action: volunteer or support the fund</li>
+          <li>Our work and vision, written for an Arab audience</li>
+          <li>Voices section with community quotes</li>
+          <li>Founders: Haya Alhejailan, Dr. Nat Rustom, Noor Ramadan</li>
+          <li>Press and media, including DoubleBlind features</li>
+          <li>Research updates with dated sources</li>
+          <li>Recommended watching: <em>How to Change Your Mind</em> and <em>The Mind Field</em></li>
+          <li>Volunteer section wired to the APS Google Form</li>
+          <li>Fundraiser card linked to the APS FundRazr page</li>
+          <li>Safety note and education-only wording</li>
+          <li>Ambient sound control, off by default</li>
+        </ul>
+      </div>
+      <div>
+        <figure class="screen" style="margin:0 0 14px">
+          <div class="shot"><img src="shots/site-involved.jpg" alt="Volunteer and fundraiser section of the APS website" loading="lazy"></div>
+          <figcaption class="cap"><b>Volunteer + fund</b><span>Google Form and FundRazr connected</span></figcaption>
+        </figure>
+        <figure class="screen" style="margin:0">
+          <div class="shot"><img src="shots/site-team.jpg" alt="Founders section with photos and bios" loading="lazy"></div>
+          <figcaption class="cap"><b>Founders</b><span>Bios drafted, awaiting APS edits</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="screens three" style="margin-top:14px">
+      <figure class="screen phone" style="margin:0"><div class="shot"><img src="shots/mob-hero.jpg" alt="APS website on a mobile phone" loading="lazy"></div><figcaption class="cap"><b>Mobile</b><span>Phone layout</span></figcaption></figure>
+      <figure class="screen" style="margin:0"><div class="shot"><img src="shots/site-research.jpg" alt="Research updates section" loading="lazy"></div><figcaption class="cap"><b>Research</b><span>Dated, sourced</span></figcaption></figure>
+      <figure class="screen" style="margin:0"><div class="shot"><img src="shots/site-watch.jpg" alt="Recommended watching section" loading="lazy"></div><figcaption class="cap"><b>Watching</b><span>Netflix + YouTube</span></figcaption></figure>
+    </div>
+
+    <div class="note"><strong>Please note:</strong> the orange bar on the live site says “Draft, not published”. It is there on purpose so nobody mistakes this for an official APS launch. I remove it the day APS approves.</div>
+  </section>
+
+  <!-- 3. KIT -->
+  <section class="block" id="kit">
+    <div class="section-head">
+      <div><span class="num">03 / THE CONTENT KIT</span><h2>The volunteer kit and posting plan</h2></div>
+      <p>Everything a volunteer team needs to post consistently without guessing.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card"><span class="tag">Kit index</span><h3>Volunteer kit gallery</h3><p>A visual index of every kit file, the review rules, and the publishing safety checklist.</p><a class="go" href="../kit/">Open the kit gallery →</a></article>
+      <article class="card"><span class="tag">Schedule</span><h3>Eight-week posting timetable</h3><p>24 planned posts across 8 weeks, filterable by week, with review status and owner for each post.</p><a class="go" href="../kit/posting-timetable.html">Open the timetable →</a></article>
+      <article class="card"><span class="tag">Source file</span><h3>Content calendar (CSV)</h3><p>The underlying calendar file, ready to import into a spreadsheet or planning tool.</p><a class="go" href="../kit/04-content-calendar-8-weeks.csv">Download the calendar →</a></article>
+      <article class="card"><span class="tag amber">Review</span><h3>Arabic QA report</h3><p>Language and presentation checks on every Arabic line before publication.</p><a class="go" href="docs/arabic-qa-report.html">Read the formatted report →</a></article>
+      <article class="card"><span class="tag amber">Review</span><h3>Fact-check report</h3><p>Claim-by-claim source review for the research and educational content.</p><a class="go" href="docs/fact-check-report.html">Read the formatted report →</a></article>
+      <article class="card"><span class="tag violet">Outreach</span><h3>Pitch email</h3><p>The draft message that introduces this work to APS and asks for review.</p><a class="go" href="docs/pitch-email.html">Read the pitch email →</a></article>
+    </div>
+
+    <div class="screens two" style="margin-top:16px">
+      <figure class="screen" style="margin:0"><div class="shot"><img src="shots/timetable.jpg" alt="Visual posting timetable with week filters and post rows" loading="lazy"></div><figcaption class="cap"><b>Posting timetable</b><a href="../kit/posting-timetable.html">Open →</a></figcaption></figure>
+      <figure class="screen" style="margin:0"><div class="shot"><img src="shots/kit.jpg" alt="Kit gallery page" loading="lazy"></div><figcaption class="cap"><b>Kit gallery</b><a href="../kit/">Open →</a></figcaption></figure>
+    </div>
+
+    <div class="note"><strong>One honest note:</strong> the timetable lists working filenames from my design folder. Only the two finished design cards are included in this public pack, so I will bring the full card set separately if APS wants to see all of them.</div>
+  </section>
+
+  <!-- 4. DESIGNS -->
+  <section class="block" id="designs">
+    <div class="section-head">
+      <div><span class="num">04 / THE DESIGNS</span><h2>The designed story and post cards</h2></div>
+      <p>Two finished directions, both bilingual, both carrying the education-only line.</p>
+    </div>
+    <div class="screens two">
+      <figure class="screen" style="margin:0">
+        <div class="shot" style="background:#fff6dd"><img src="../kit/faq1.png" alt="Yellow and purple FAQ card with an eye motif, Arabic and English text" style="aspect-ratio:1/1;object-fit:contain" loading="lazy"></div>
+        <figcaption class="cap"><b>Yellow + purple FAQ card</b><a href="../kit/faq1.png">Full size →</a></figcaption>
+      </figure>
+      <figure class="screen" style="margin:0">
+        <div class="shot" style="background:#e9f1ff"><img src="../kit/carousel-slide1.png" alt="Blue carousel cover with lime eye rays and bilingual text" style="aspect-ratio:1/1;object-fit:contain" loading="lazy"></div>
+        <figcaption class="cap"><b>Carousel cover</b><a href="../kit/carousel-slide1.png">Full size →</a></figcaption>
+      </figure>
+    </div>
+    <div class="actions" style="margin-top:18px"><a class="btn alt" href="../kit/story-posts.html">Open the design gallery →</a></div>
+  </section>
+
+  <!-- 5. BRAND -->
+  <section class="block" id="brand">
+    <div class="section-head">
+      <div><span class="num">05 / THE BRAND</span><h2>Logo and colour explorations</h2></div>
+      <p>Placeholder directions only. APS picks one, or supplies its official mark and these retire.</p>
+    </div>
+    <div class="split">
+      <figure class="screen" style="margin:0"><div class="shot"><img src="shots/logos.jpg" alt="Three placeholder logo options: Sand and Bloom, Arab Ribbons, Indigo Eye" loading="lazy"></div><figcaption class="cap"><b>Three logo options</b><a href="../logo-comparison.html">Compare →</a></figcaption></figure>
+      <div class="feature-card">
+        <h3>What is inside</h3>
+        <ul class="tick">
+          <li>Sand &amp; Bloom: geometric cultural emblem, strongest at small sizes</li>
+          <li>Arab Ribbons: closest to the ribbon reference, most expressive</li>
+          <li>Indigo Eye: eye motif with flowing ribbons, calm and premium</li>
+          <li>Side-by-side comparison page with reasoning for each</li>
+          <li>Colour comparison page for the site palette</li>
+          <li>Social sharing image and favicon already applied to the live site</li>
+        </ul>
+        <div class="actions" style="margin-top:16px">
+          <a class="btn ghost" href="../logo-comparison.html">Logo comparison</a>
+          <a class="btn ghost" href="../color-comparison.html">Colour comparison</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CMS -->
+  <section class="block" id="cms">
+    <div class="section-head">
+      <div><span class="num">06 / THE CONTROL PANEL</span><h2>APS edits its own website</h2></div>
+      <p>Separate admin system, admin-only access, drafts before publishing.</p>
+    </div>
+
+    <figure class="screen" style="margin:0 0 14px">
+      <div class="shot"><img src="shots/cms-panel.jpg" alt="APS control panel showing site settings with English and Arabic fields and a live-shaped preview" loading="lazy"></div>
+      <figcaption class="cap"><b>Site settings, English and Arabic side by side</b><span>Draft preview on the right</span></figcaption>
+    </figure>
+
+    <div class="split">
+      <div class="feature-card">
+        <h3>What an APS admin can do</h3>
+        <ul class="tick">
+          <li>Edit nine content areas: settings, founders, press, research, watching, volunteer, safety, footer, custom sections</li>
+          <li>Fill English and Arabic fields in the same screen</li>
+          <li>Add, edit, or remove founders, research updates, videos, and links</li>
+          <li>Create new sections, or delete ones APS does not want</li>
+          <li>Save as draft, preview it, then publish when ready</li>
+          <li>Only accounts on the admin allowlist can save or publish</li>
+          <li>Ambient music defaults to off, and can be switched on</li>
+        </ul>
+      </div>
+      <div>
+        <figure class="screen" style="margin:0 0 14px"><div class="shot"><img src="shots/cms-panel-research.jpg" alt="Research editor in the control panel with a live preview of research cards" loading="lazy"></div><figcaption class="cap"><b>Research editor</b><span>Same pattern for every area</span></figcaption></figure>
+        <div class="note" style="margin-top:0"><strong>Status:</strong> built and working, private repository, not yet deployed to a public address. I can run it live in the meeting, or deploy it after APS chooses where it should live.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BUILT WITH -->
+  <section class="block" id="built">
+    <div class="section-head">
+      <div><span class="num">07 / UNDER THE HOOD</span><h2>How it is put together</h2></div>
+      <p>Short version, so APS knows what it is taking on.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="tag">Website</span><h3>Static, fast, free to host</h3><p>Hand-built HTML, CSS, and JavaScript on GitHub Pages. No monthly hosting bill, no plugin updates, no database to maintain.</p><a class="go" href="https://github.com/AbdullahFageeh/aps-pitch-share" target="_blank" rel="noopener">Website repository →</a></article>
+      <article class="card"><span class="tag violet">Control panel</span><h3>Separate and private</h3><p>A React and Express admin app with a database, so content changes are saved, versioned, and published deliberately.</p><a class="go" href="https://github.com/AbdullahFageeh/aps-control-panel" target="_blank" rel="noopener">CMS repository →</a></article>
+      <article class="card"><span class="tag amber">Handover</span><h3>Yours to keep</h3><p>Two repositories, written documentation, and this pack. APS can keep me on it, hand it to a developer, or run it in-house.</p><a class="go" href="../README.md">Read the project readme →</a></article>
+    </div>
+  </section>
+
+  <!-- 8. DECISIONS -->
+  <section class="block" id="decisions">
+    <div class="section-head">
+      <div><span class="num">08 / DECISIONS</span><h2>What I need from APS</h2></div>
+      <p>Six answers unblock the next stage. Everything else can wait.</p>
+    </div>
+    <div class="decisions">
+      <div class="decision"><b>Approve, edit, or reject the logo direction</b><span>Pick one of the three placeholder marks, or send the official APS logo and I will apply it everywhere.</span></div>
+      <div class="decision"><b>Assign a clinical reviewer for content</b><span>Every research card, FAQ answer, and safety line needs one named reviewer before it goes out.</span></div>
+      <div class="decision"><b>Confirm the crisis-line and safety wording</b><span>I will not publish numbers until APS verifies them on the official pages for each country served.</span></div>
+      <div class="decision"><b>Confirm the fundraiser figures and link</b><span>The site currently shows $1,730 of a $20,000 goal as of 7 December 2026. APS should confirm or replace it.</span></div>
+      <div class="decision"><b>Confirm who owns the volunteer form and inbox</b><span>Applications currently go to the APS Google Form. APS decides who reviews them and how fast.</span></div>
+      <div class="decision"><b>Choose where this lives permanently</b><span>Stay on the current free address, or move to an APS domain. That decision also sets where the control panel is deployed.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Prepared by Abdullah Fageeh for the Arab Psychedelic Society · 7 December 2026</span>
+    <span>Draft materials, not medical advice · <a href="../project-board.html">Project board</a> · <a href="../index.html">Live website</a></span>
+  </footer>
+</main>
+</body>
+</html>

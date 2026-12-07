@@ -4,6 +4,10 @@
 
 ![Arab Psychedelic Society project card](og-image.png)
 
+## Meeting with APS? Start here
+
+The [APS meeting pack](https://abdullahfageeh.github.io/aps-pitch-share/meeting/) is one page that shows the live website, the content kit, the posting timetable, the story designs, the logo options, and the admin control panel, with a working link for each. It also includes a 35-minute run sheet and the six decisions APS needs to make.
+
 ## Project card
 
 | Area | Status |
@@ -17,6 +21,7 @@
 
 ### Links
 
+- **APS meeting pack:** <https://abdullahfageeh.github.io/aps-pitch-share/meeting/>
 - **Live website:** <https://abdullahfageeh.github.io/aps-pitch-share/>
 - **Visual project board:** <https://abdullahfageeh.github.io/aps-pitch-share/project-board.html>
 - **Visual kit gallery:** <https://abdullahfageeh.github.io/aps-pitch-share/kit/>
@@ -70,6 +75,7 @@
 ├── audio/                     # Ambient audio asset
 ├── team/                      # Founder portraits
 ├── kit/                       # Content, QA, fact-check, and pitch materials
+├── meeting/                   # APS meeting pack: run sheet, screenshots, formatted reports
 ├── dashboard.html             # Project status and deliverables board
 ├── showcase.html              # Visual project showcase
 ├── project-board.html         # Full visual map of the project
