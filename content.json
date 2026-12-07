@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "source": "aps-control-panel",
+  "generatedAt": "2026-12-07T16:29:17.559Z",
+  "content": {
+    "settings": {
+      "siteName": "Arab Psychedelic Society",
+      "siteNameAr": "الجمعية العربية للسايكيدليك",
+      "eyebrowEn": "Education · Research · Healing",
+      "eyebrowAr": "تعليم · بحث · شفاء",
+      "heroTitleEn": "Ancient wisdom meets <mark>new science</mark> of healing. <mark>TEST</mark>",
+      "heroTitleAr": "حكمة الأوّلين تلتقي <mark>بالعلم الحديث</mark> للشفاء.",
+      "heroBodyEn": "Bridging Arab communities and psychedelic science through ethical, culturally attuned education, research, training and community support.",
+      "heroBodyAr": "نبني جسرًا بين المجتمعات العربية وعلوم السايكيدليك عبر التعليم والبحث والتدريب والدعم المجتمعي بأسلوب أخلاقي يراعي ثقافتنا.",
+      "ctaEn": "Volunteer with us",
+      "ctaAr": "تطوّع معنا",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform",
+      "musicEnabled": false,
+      "musicUrl": "/assets/audio/aps-ambient.mp3",
+      "navAboutEn": "About",
+      "navAboutAr": "عن الجمعية",
+      "navResearchEn": "Research",
+      "navResearchAr": "البحث",
+      "navInvolvedEn": "Get involved",
+      "navInvolvedAr": "شارك",
+      "seoTitle": "Arab Psychedelic Society · APS",
+      "seoDescription": "A culturally grounded platform for honest education, responsible dialogue, and psychedelic care across the Arab world.",
+      "sharingImage": "/assets/og-image.png"
+    },
+    "founders": [
+      {
+        "id": "haya",
+        "name": "Haya Alhejailan",
+        "roleEn": "Founder · Arab Psychedelic Society",
+        "roleAr": "المؤسِّسة · الجمعية العربية للمواد المخدِّرة النفسية",
+        "bioEn": "Founder of the Arab Psychedelic Society, helping shape APS as a culturally grounded platform for education, dialogue, and responsible exploration of psychedelic healing across the Arab world. Haya brings together conversations around mental health, traditional knowledge, community care, and contemporary psychedelic research to support a locally relevant and inclusive movement.",
+        "bioAr": "مؤسِّسة الجمعية العربية للطبّ النفسي المخدِّر، وتعمل على تشكيل الجمعية كمنصة متجذّرة ثقافيًا للتثقيف والحوار والاستكشاف المسؤول للشفاء بمساعدة المواد المخدِّرة في العالم العربي. تجمع هيا بين قضايا الصحة النفسية والمعرفة التقليدية ورعاية المجتمع والبحث المعاصر في هذا المجال، لدعم حركة محلية شاملة وملائمة للسياق العربي.",
+        "image": "team/haya.jpg",
+        "instagram": "https://www.instagram.com/hayahuascah/"
+      },
+      {
+        "id": "nat",
+        "name": "Dr. Nat Rustom",
+        "roleEn": "Clinical psychologist · Researcher · Co-founder",
+        "roleAr": "أخصائي نفسي إكلينيكي · باحث · شريك مؤسس",
+        "bioEn": "Lebanese licensed integrative clinical psychologist, researcher, and co-founder of the Arab Psychedelic Society. Through APS, Nat helps connect clinical psychology, psychedelic research, and community education with the histories and lived realities of Arab communities. Their work focuses on ethical, culturally rooted, and inclusive approaches to psychedelic care, with attention to social context and communities that have been underrepresented in the field.",
+        "bioAr": "أخصائي نفسي إكلينيكي تكاملي مرخّص وباحث لبناني، وشريك مؤسس للجمعية العربية للطبّ النفسي المخدِّر. يربط نات عبر الجمعية بين علم النفس الإكلينيكي والبحث في المواد المخدِّرة والتثقيف المجتمعي، مع الانتباه إلى تاريخ المجتمعات العربية وتجاربها الحياتية. يركّز عمله على مقاربات أخلاقية ومتجذّرة ثقافيًا وشاملة للرعاية، وعلى السياق الاجتماعي والمجتمعات الأقل تمثيلًا في هذا المجال.",
+        "image": "team/nat.jpg",
+        "instagram": "https://www.instagram.com/natrustom/"
+      },
+      {
+        "id": "noor",
+        "name": "Noor Ramadhan",
+        "roleEn": "Trauma-informed breathwork facilitator · Co-founder",
+        "roleAr": "ميسّرة تنفّس واعٍ بمنهج يراعي الصدمات · شريكة مؤسسة",
+        "bioEn": "Iraqi-Canadian trauma-informed breathwork facilitator and co-founder of the Arab Psychedelic Society. Noor works across mental health awareness, harm reduction, psychedelic education, and community support, with a focus on making these conversations more culturally sensitive and accessible. Through APS, she helps bridge Arab communities with breathwork, therapy, research, and emerging psychedelic approaches to healing.",
+        "bioAr": "ميسّرة تنفّس واعٍ بمنهج يراعي الصدمات من أصول عراقية وكندية، وشريكة مؤسسة للجمعية العربية للطبّ النفسي المخدِّر. تعمل نور في مجالات التوعية بالصحة النفسية والحدّ من الأضرار والتثقيف حول المواد المخدِّرة ودعم المجتمع، مع التركيز على جعل هذه الحوارات أكثر حساسية ثقافيًا وأسهل وصولًا. ومن خلال الجمعية، تساعد على الربط بين المجتمعات العربية والتنفس الواعي والعلاج والبحث والمقاربات الناشئة للشفاء بمساعدة المواد المخدِّرة.",
+        "image": "team/noor.jpg",
+        "instagram": "https://www.instagram.com/noor.hussain.r/",
+        "website": "https://www.noorna.ca/about"
+      }
+    ],
+    "press": [
+      {
+        "id": "third-culture",
+        "title": "Arab psychedelics? The society dedicated to culturally-informed doses of healing",
+        "source": "Third Culture Therapy with Layla Maghribi · YouTube",
+        "kind": "embed",
+        "url": "https://www.youtube.com/watch?v=P7m0aXQfHp4",
+        "description": "A conversation with Nat Rustom about APS and culturally informed healing."
+      },
+      {
+        "id": "doubleblind-aps",
+        "title": "Arab Psychedelic Society",
+        "source": "DoubleBlind",
+        "kind": "link",
+        "url": "https://doubleblindmag.com/arab-psychedelic-society/",
+        "description": "Coverage of the Society and the Arab psychedelic movement."
+      },
+      {
+        "id": "doubleblind-revival",
+        "title": "Inside the Arab World's Psychedelic Revival",
+        "source": "DoubleBlind",
+        "kind": "link",
+        "url": "https://doubleblindmag.com/inside-the-arab-worlds-psychedelic-revival/",
+        "description": "A wider look at psychedelic conversations in the region."
+      },
+      {
+        "id": "noor-ramadhan",
+        "title": "Noor Ramadhan",
+        "source": "Psychedelic Culture",
+        "kind": "link",
+        "url": "https://www.psychedelic-culture.net/noor-ramadhan",
+        "description": "A public profile of APS co-founder Noor Ramadhan."
+      },
+      {
+        "id": "haya-mdlbeast",
+        "title": "Haya Alhejailan",
+        "source": "MDLBEAST",
+        "kind": "link",
+        "url": "https://mdlbeast.com/performers/haya-alhejailan",
+        "description": "A public media profile for Haya."
+      }
+    ],
+    "research": [
+      {
+        "id": "comp006",
+        "dateEn": "Feb 2026",
+        "dateAr": "فبراير ٢٠٢٦",
+        "titleEn": "Psilocybin clears a second phase 3 trial",
+        "titleAr": "السيلوسايبن يجتاز تجربة ثانية من المرحلة الثالثة",
+        "bodyEn": "Compass Pathways' COMP006 met its main endpoint, with a 3.8-point MADRS advantage for 25 mg over 1 mg at six weeks.",
+        "bodyAr": "حققت تجربة COMP006 التابعة لشركة Compass Pathways هدفها الرئيسي، مع تفوق جرعة 25 ملغ على 1 ملغ بمقدار 3.8 نقاط على مقياس MADRS بعد ستة أسابيع.",
+        "source": "https://ir.compasspathways.com/News--Events-/news/news-details/2026/Compass-Pathways-Successfully-Achieves-Primary-Endpoint-in-Second-Phase-3-Trial-Evaluating-COMP360-Psilocybin-for-Treatment-Resistant-Depression/default.aspx"
+      },
+      {
+        "id": "fda-vouchers",
+        "dateEn": "Apr 2026",
+        "dateAr": "أبريل ٢٠٢٦",
+        "titleEn": "FDA fast-tracks psychedelic reviews",
+        "titleAr": "إدارة الغذاء والدواء تسرّع مراجعة العلاجات المخدِّرة النفسية",
+        "bodyEn": "The FDA gave priority review vouchers to psychedelic developers, signaling a faster regulatory path while evidence continues to be evaluated.",
+        "bodyAr": "منحت إدارة الغذاء والدواء قسائم أولوية للمراجعة لمطوّري علاجات مخدِّرة نفسية، في إشارة إلى مسار تنظيمي أسرع مع استمرار تقييم الأدلة.",
+        "source": "https://www.seattletimes.com/business/fda-plans-ultra-fast-review-of-three-psychedelic-drugs-following-trump-directive/"
+      },
+      {
+        "id": "mdma-refile",
+        "dateEn": "Aug 2026",
+        "dateAr": "أغسطس ٢٠٢٦",
+        "titleEn": "MDMA therapy refiled for PTSD",
+        "titleAr": "إعادة تقديم علاج MDMA لاضطراب ما بعد الصدمة",
+        "bodyEn": "Resilient Pharmaceuticals, formerly Lykos, resubmitted its application, reopening the FDA's review of MDMA-assisted therapy.",
+        "bodyAr": "أعادت شركة Resilient Pharmaceuticals، المعروفة سابقًا باسم Lykos، تقديم طلبها، ما أعاد فتح مراجعة إدارة الغذاء والدواء للعلاج بمساعدة MDMA.",
+        "source": "https://www.hcplive.com/view/mdma-assisted-therapy-nda-resubmitted-fda-ptsd"
+      },
+      {
+        "id": "oregon",
+        "dateEn": "Aug 2026",
+        "dateAr": "أغسطس ٢٠٢٦",
+        "titleEn": "Oregon's first real-world results",
+        "titleAr": "أولى النتائج الواقعية من أوريغون",
+        "bodyEn": "In an OHSU study of 346 clients at licensed psilocybin centers, 91.5% reported benefit at one month, with symptoms falling at three months.",
+        "bodyAr": "في دراسة من OHSU شملت 346 عميلًا في مراكز سيلوسايبن مرخّصة، أفاد 91.5٪ بفائدة بعد شهر، مع انخفاض الأعراض بعد ثلاثة أشهر.",
+        "source": "https://news.ohsu.edu/2026/08/19/study-finds-sustained-benefit-for-people-using-oregon-psilocybin-services"
+      }
+    ],
+    "watch": [
+      {
+        "id": "netflix",
+        "titleEn": "How to Change Your Mind",
+        "titleAr": "How to Change Your Mind",
+        "sourceEn": "Netflix · Michael Pollan",
+        "sourceAr": "نتفليكس · مايكل بولان",
+        "url": "https://www.netflix.com/title/80229847",
+        "descriptionEn": "A four-part introduction to psychedelic history, science, and culture.",
+        "descriptionAr": "سلسلة من أربع حلقات عن تاريخ المواد المخدِّرة النفسية وعلمها وثقافتها."
+      },
+      {
+        "id": "mind-field",
+        "titleEn": "Mind Field: Ayahuasca",
+        "titleAr": "Mind Field: Ayahuasca",
+        "sourceEn": "Vsauce · YouTube",
+        "sourceAr": "فيسوس · يوتيوب",
+        "url": "https://www.youtube.com/watch?v=U3lWVLuc6CE",
+        "descriptionEn": "A documentary-style exploration of ayahuasca and altered states.",
+        "descriptionAr": "استكشاف بأسلوب وثائقي للأياهواسكا والحالات المتغيّرة للوعي."
+      }
+    ],
+    "volunteer": {
+      "headingEn": "Volunteer with us",
+      "headingAr": "تطوّع معنا",
+      "bodyEn": "We're looking for social media volunteers to help create, translate and run our content.",
+      "bodyAr": "نبحث عن متطوعين لوسائل التواصل الاجتماعي يساعدون في إنشاء المحتوى وترجمته وإدارته.",
+      "rolesEn": [
+        "Content: writing, copyediting, Arabic–English translation",
+        "Design and video: graphic design, short-form video",
+        "Planning and community: scheduling, engagement and moderation, analytics, research support, outreach"
+      ],
+      "rolesAr": [
+        "المحتوى: الكتابة والتحرير والترجمة بين العربية والإنجليزية",
+        "التصميم والفيديو: التصميم الجرافيكي وصناعة الفيديوهات القصيرة",
+        "التخطيط والمجتمع: جدولة المحتوى والتفاعل والإشراف والتحليلات ودعم البحث والتواصل"
+      ],
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform"
+    },
+    "safety": {
+      "headingEn": "Move with care",
+      "headingAr": "تحرّك بمسؤولية",
+      "bodyEn": "APS shares education and community perspectives, not medical advice. Psychedelic experiences carry legal, psychological, and physical risks.",
+      "bodyAr": "تشارك الجمعية المعرفة ووجهات النظر المجتمعية، ولا تقدّم نصائح طبية. تحمل التجارب مع المواد المخدِّرة النفسية مخاطر قانونية ونفسية وجسدية.",
+      "pointsEn": [
+        "Learn from qualified professionals and credible sources.",
+        "Do not treat psychedelics as a guaranteed cure or a substitute for care.",
+        "Seek urgent help when someone is in immediate danger."
+      ],
+      "pointsAr": [
+        "تعلّم من المختصين المؤهلين والمصادر الموثوقة.",
+        "لا تتعامل مع المواد المخدِّرة النفسية كعلاج مضمون أو بديل عن الرعاية.",
+        "اطلب المساعدة العاجلة عندما يكون شخص ما في خطر مباشر."
+      ]
+    },
+    "footer": {
+      "lineEn": "Healing, carried with care.",
+      "lineAr": "شفاءٌ يُحمَل بعناية.",
+      "instagram": "https://www.instagram.com/arabpsychedelicsociety/",
+      "email": "hello@arabpsychedelicsociety.org",
+      "updatedAt": "7 December 2026"
+    },
+    "customSections": []
+  }
+}
