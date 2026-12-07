@@ -118,6 +118,7 @@ footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
 
 /* print-only link list and note */
 .print-links,.print-note{display:none}
+@media print{.no-print{display:none!important}}
 .linktable{width:100%;border-collapse:collapse;font-size:11px}
 .linktable th{text-align:left;background:#efeafb;color:var(--violet);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1px solid #d9d1ea}
 .linktable td{padding:6px 8px;border:1px solid #e3dccd;vertical-align:top}
@@ -190,6 +191,7 @@ footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
         <a class="btn" href="#runsheet">Start with the 45-minute run sheet →</a>
         <a class="btn alt" href="https://abdullahfageeh.github.io/aps-pitch-share/" target="_blank" rel="noopener">Open the live website</a>
         <a class="btn ghost" href="#cms">See the control panel</a>
+        <a class="btn ghost no-print" href="APS-meeting-pack.pdf" download>Download the PDF</a>
       </div>
       <p class="print-note"><strong>Reading this as a PDF?</strong> Every underlined item is a live link. If your viewer blocks links, the full address list is on the last page — type any address into a browser.</p>
     </div>
