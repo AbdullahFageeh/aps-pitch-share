@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "aps-control-panel",
-  "generatedAt": "2026-12-07T16:29:22.999Z",
+  "generatedAt": "2026-12-07T16:40:19.103Z",
   "content": {
     "settings": {
       "siteName": "Arab Psychedelic Society",
@@ -92,14 +92,6 @@
         "kind": "link",
         "url": "https://www.psychedelic-culture.net/noor-ramadhan",
         "description": "A public profile of APS co-founder Noor Ramadhan."
-      },
-      {
-        "id": "haya-mdlbeast",
-        "title": "Haya Alhejailan",
-        "source": "MDLBEAST",
-        "kind": "link",
-        "url": "https://mdlbeast.com/performers/haya-alhejailan",
-        "description": "A public media profile for Haya."
       }
     ],
     "research": [
@@ -153,7 +145,8 @@
         "sourceAr": "نتفليكس · مايكل بولان",
         "url": "https://www.netflix.com/title/80229847",
         "descriptionEn": "A four-part introduction to psychedelic history, science, and culture.",
-        "descriptionAr": "سلسلة من أربع حلقات عن تاريخ المواد المخدِّرة النفسية وعلمها وثقافتها."
+        "descriptionAr": "سلسلة من أربع حلقات عن تاريخ المواد المخدِّرة النفسية وعلمها وثقافتها.",
+        "image": "watch/how-to-change-your-mind.jpg"
       },
       {
         "id": "mind-field",
