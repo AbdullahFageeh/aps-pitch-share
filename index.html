@@ -435,7 +435,7 @@ en:{
  t3_n:"Noor Ramadhan", t3_r:"Iraqi-Canadian trauma-informed breathwork facilitator and co-founder of the Arab Psychedelic Society. Noor works across mental health awareness, harm reduction, psychedelic education, and community support, with a focus on making these conversations more culturally sensitive and accessible. Through APS, she helps bridge Arab communities with breathwork, therapy, research, and emerging psychedelic approaches to healing.",
  inv_h:"Volunteer with us",
  inv_p:"We're looking for social media volunteers to help create, translate and run our content.",
- inv_l1:"Content writing, copyediting and Arabic–English translation", inv_l2:"Graphic design and short-form video", inv_l3:"Content planning, community engagement and analytics",
+ inv_l1:"Content: writing, copyediting, Arabic–English translation", inv_l2:"Design and video: graphic design, short-form video", inv_l3:"Planning and community: scheduling, engagement and moderation, analytics, research support, outreach",
  inv_btn:"Apply to volunteer",
  don_h:"Train therapists for the Arab region",
  don_p:"Our campaign funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
@@ -496,7 +496,7 @@ ar:{
  t3_n:"نور رمضان", t3_r:"ميسّرة تنفّس واعٍ بمنهج يراعي الصدمات من أصول عراقية وكندية، وشريكة مؤسسة للجمعية العربية للطبّ النفسي المخدِّر. تعمل نور في مجالات التوعية بالصحة النفسية والحدّ من الأضرار والتثقيف حول المواد المخدِّرة ودعم المجتمع، مع التركيز على جعل هذه الحوارات أكثر حساسية ثقافيًا وأسهل وصولًا. ومن خلال الجمعية، تساعد على الربط بين المجتمعات العربية والتنفس الواعي والعلاج والبحث والمقاربات الناشئة للشفاء بمساعدة المواد المخدِّرة.",
  inv_h:"تطوّع معنا",
  inv_p:"نبحث عن متطوعين لوسائل التواصل الاجتماعي يساعدون في إنشاء المحتوى وترجمته وإدارته.",
- inv_l1:"كتابة المحتوى وتحريره والترجمة بين العربية والإنجليزية", inv_l2:"التصميم الجرافيكي وصناعة الفيديوهات القصيرة", inv_l3:"تخطيط المحتوى والتفاعل المجتمعي والتحليلات",
+ inv_l1:"المحتوى: الكتابة والتحرير والترجمة بين العربية والإنجليزية", inv_l2:"التصميم والفيديو: التصميم الجرافيكي وصناعة الفيديوهات القصيرة", inv_l3:"التخطيط والمجتمع: جدولة المحتوى والتفاعل والإشراف والتحليلات ودعم البحث والتواصل",
  inv_btn:"قدّم طلب التطوع",
  don_h:"ندرّب معالجين للمنطقة العربية",
  don_p:"تموّل حملتنا تدريبًا كاملًا على العلاج بمساعدة MDMA لـ ١٨ معالجًا يخدمون المجتمعات العربية.",
@@ -594,6 +594,9 @@ document.addEventListener('visibilitychange', () => {
 });
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
 render();
+window.__APS_T = T;
+window.__APS_RENDER = render;
 </script>
+<script src="cms-bridge.js"></script>
 </body>
 </html>
