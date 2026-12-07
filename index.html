@@ -582,8 +582,28 @@ $('#sound-toggle').onclick = async () => {
   updateSoundButton();
 };
 audioEl.volume = 0.35;
-// Sound is off by default. Visitors can start it manually with the sound toggle.
-updateSoundButton();
+// On by default. Browsers block autoplay until a gesture: try audible playback,
+// then muted playback, and start or unmute at the first tap, click, key or scroll.
+function firstGestureUnlock(){
+  const events = ['pointerdown','keydown','touchstart','scroll'];
+  const unlock = e => {
+    if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return;
+    audioEl.muted = false;
+    if (audioEl.paused) {
+      audioEl.play().then(()=>{ playing = true; updateSoundButton(); }).catch(()=>{});
+    }
+    events.forEach(ev=>document.removeEventListener(ev, unlock));
+  };
+  events.forEach(ev=>document.addEventListener(ev, unlock, {passive:true}));
+}
+(function startAudio(){
+  audioEl.play().then(()=>{ playing = true; updateSoundButton(); })
+    .catch(()=>{
+      audioEl.muted = true;
+      audioEl.play().then(()=>{ playing = true; updateSoundButton(); firstGestureUnlock(); })
+        .catch(()=>{ playing = false; updateSoundButton(); firstGestureUnlock(); });
+    });
+})();
 // Pause audio when page visibility changes (optional)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) {
