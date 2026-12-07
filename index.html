@@ -127,9 +127,11 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 /* press & media */
 .press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:2rem}
-#press .press-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#press .press-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin-left:auto;margin-right:auto}
 .press-card{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:18px;text-align:center;transition:transform .28s}
 .press-card.link-card{display:flex;align-items:center;justify-content:center}
+.press-card.link-card.has-img{display:block;padding:14px}
+.card-img{width:100%;height:auto;aspect-ratio:900/571;object-fit:cover;border-radius:16px;display:block;margin-bottom:6px}
 .press-card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
 .press-card iframe{border-radius:16px;width:100%;height:152px}
 .press-title{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-top:10px}
@@ -284,12 +286,6 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
     <span class="press-src" data-i="press_pc_s"></span>
    </a>
   </div>
-  <div class="press-card link-card">
-   <a href="https://mdlbeast.com/performers/haya-alhejailan" target="_blank" rel="noopener">
-    <span class="press-title" data-i="press_mb_t"></span>
-    <span class="press-src" data-i="press_mb_s"></span>
-   </a>
-  </div>
  </div>
 </section>
 
@@ -329,8 +325,9 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <h2 data-i="watch_h"></h2>
  <p class="lede" data-i="watch_p"></p>
  <div class="press-grid">
-  <div class="press-card link-card">
+  <div class="press-card link-card has-img">
    <a href="https://www.netflix.com/title/80229847" target="_blank" rel="noopener">
+    <img class="card-img" src="watch/how-to-change-your-mind.jpg" alt="How to Change Your Mind — Netflix key art" loading="lazy">
     <span class="press-title" data-i="watch_net_t"></span>
     <span class="press-src" data-i="watch_net_s"></span>
     <span class="pill alt" style="margin-top:14px" data-i="watch_btn"></span>
@@ -414,7 +411,6 @@ en:{
  press_db1_t:"Arab Psychedelic Society", press_db1_s:"DoubleBlind",
  press_db2_t:"Inside the Arab World's Psychedelic Revival", press_db2_s:"DoubleBlind",
  press_pc_t:"Noor Ramadhan", press_pc_s:"Psychedelic Culture",
- press_mb_t:"Haya Alhejailan", press_mb_s:"MDLBEAST",
  research_h:"Latest in psychedelic research",
  research_p:"Four developments from 2026 worth knowing about.",
  r1_d:"Feb 2026", r1_t:"Psilocybin clears a second phase 3 trial", r1_b:"Compass Pathways' COMP006 met its main endpoint: a 3.8-point MADRS advantage for 25 mg over 1 mg at six weeks (p<0.001).",
@@ -475,7 +471,6 @@ ar:{
  press_db1_t:"الجمعية العربية للسايكيدليك", press_db1_s:"دابل بليند",
  press_db2_t:"النهضة النفسية في العالم العربي", press_db2_s:"دابل بليند",
  press_pc_t:"نور رمضان", press_pc_s:"ثقافة سايكديلية",
- press_mb_t:"هيا الحجيلان", press_mb_s:"إم دي إل بيست",
  research_h:"أحدث أبحاث السايكيدليك",
  research_p:"أربعة تطورات من عام ٢٠٢٦ تستحق المعرفة.",
  r1_d:"فبراير ٢٠٢٦", r1_t:"بسيلوسيبين يجتاز تجربته الثالثة الثانية", r1_b:"حقّقت تجربة COMP006 هدفها الأساسي: فرق ٣٫٨ نقاط على مقياس MADRS لصالح جرعة ٢٥ ملغ مقابل ١ ملغ بعد ستة أسابيع (p<0.001).",

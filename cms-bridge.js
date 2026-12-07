@@ -115,7 +115,8 @@
         '<a class="press-title" href="' + esc(item.url) + '" target="_blank" rel="noopener" data-i="' + tKey + '"></a>' +
         '<span class="press-src" data-i="' + sKey + '"></span></div>';
     }
-    return '<div class="press-card link-card"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
+    var img = item.image ? '<img class="card-img" src="' + esc(item.image) + '" alt="' + esc(titleEn) + '" loading="lazy">' : "";
+    return '<div class="press-card link-card' + (img ? " has-img" : "") + '"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + img +
       '<span class="press-title" data-i="' + tKey + '"></span><span class="press-src" data-i="' + sKey + '"></span>' +
       '<span class="pill alt" style="margin-top:14px" data-i="' + ctaKey + '"></span></a></div>';
   }
