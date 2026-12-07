@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arab Psychedelic Society — DRAFT</title>
 <meta name="description" content="Arab Psychedelic Society: education, research, training and community for psychedelic science in the Arab world. Draft mock-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arab Psychedelic Society">
+<meta property="og:title" content="Arab Psychedelic Society — draft site preview">
+<meta property="og:description" content="Education, research, training and community for psychedelic science in the Arab world. Unsolicited mock-up for APS review.">
+<meta property="og:url" content="https://abdullahfageeh.github.io/aps-pitch-share/">
+<meta property="og:image" content="https://abdullahfageeh.github.io/aps-pitch-share/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arab Psychedelic Society — draft site preview">
+<meta name="twitter:description" content="Education, research, training and community for psychedelic science in the Arab world.">
+<meta name="twitter:image" content="https://abdullahfageeh.github.io/aps-pitch-share/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <!-- Design language adapted from Abdullah's Neo-Memphis reference (thick ink outlines, tilted floating stickers, pill buttons with hard shadows, sound pill). Palette shifted to dusk/desert for APS. -->
@@ -49,6 +62,8 @@ h1{font-weight:800;font-size:clamp(2.4rem,7.6vw,5.4rem);line-height:1.02;letter-
 [dir=rtl] h1{line-height:1.3;letter-spacing:normal;max-width:18ch}
 h1 mark{background:none;color:var(--violet);position:relative;white-space:nowrap}
 h1 mark::after{content:"";position:absolute;inset-inline:0;bottom:.02em;height:.16em;background:var(--saffron);z-index:-1;border-radius:6px}
+[dir=rtl] h1 mark{text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:.06em;text-underline-offset:.14em;text-decoration-skip-ink:auto}
+[dir=rtl] h1 mark::after{display:none}
 .sub{max-width:52ch;margin:auto;opacity:.85;font-size:1.08rem}
 .ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
 
@@ -109,6 +124,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 /* press & media */
 .press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:2rem}
 .press-card{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:18px;text-align:center;transition:transform .28s}
+.press-card.link-card{display:flex;align-items:center;justify-content:center}
 .press-card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
 .press-card iframe{border-radius:16px;width:100%;height:152px}
 .press-title{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-top:10px}
@@ -199,8 +215,8 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 <section class="sec" id="vision">
  <h2 data-i="vision_h"></h2>
  <div class="vision-text">
-  <p data-i-html="vision_en"></p>
-  <p data-i-html="vision_ar"></p>
+  <p lang="en" dir="ltr" data-i-html="vision_en"></p>
+  <p lang="ar" dir="rtl" data-i-html="vision_ar"></p>
  </div>
 </section>
 
@@ -225,9 +241,13 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <div class="press-grid">
   <div class="press-card embed-card">
    <iframe src="https://open.spotify.com/embed/episode/4mv7w0xcFyuW2NSJbc1XFp" width="100%" height="152" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy"></iframe>
+   <a class="press-title" href="https://open.spotify.com/episode/4mv7w0xcFyuW2NSJbc1XFp" target="_blank" rel="noopener">Arab psychedelics? The society dedicated to culturally-informed doses of healing</a>
+   <span class="press-src">Third Culture Therapy · Spotify</span>
   </div>
   <div class="press-card embed-card">
    <iframe src="https://www.youtube.com/embed/P7m0aXQfHp4" width="100%" height="152" frameborder="0" allowfullscreen loading="lazy"></iframe>
+   <a class="press-title" href="https://www.youtube.com/watch?v=P7m0aXQfHp4" target="_blank" rel="noopener">Arab psychedelics? The society dedicated to culturally-informed doses of healing</a>
+   <span class="press-src">Third Culture Therapy with Layla Maghribi · YouTube</span>
   </div>
   <div class="press-card link-card">
    <a href="https://doubleblindmag.com/arab-psychedelic-society/" target="_blank" rel="noopener">
@@ -262,7 +282,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
    <h2 data-i="inv_h"></h2>
    <p data-i-html="inv_p"></p>
    <ul><li data-i-html="inv_l1"></li><li data-i-html="inv_l2"></li><li data-i-html="inv_l3"></li></ul>
-   <a class="pill alt" href="#" data-i-html="inv_btn"></a>
+   <a class="pill alt" href="#contact" data-i-html="inv_btn"></a>
   </div>
   <div class="panel d" id="donate">
    <h2 data-i="don_h"></h2>
@@ -286,7 +306,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 <footer class="ft">
  <p class="foot-line" data-i="foot"></p>
  <ul class="vals"><li data-i="v1"></li><li data-i="v2"></li><li data-i="v3"></li></ul>
- <p class="mut" data-i-html="contact"></p>
+ <p class="mut" id="contact" data-i-html="contact"></p>
  <p class="mut" data-i-html="legal"></p>
  <p class="mut" data-i="music_credit"></p>
 </footer>
@@ -341,11 +361,14 @@ en:{
  inv_btn:"Apply to volunteer "+PH("form link"),
  don_h:"Train therapists for the Arab region",
  don_p:"Our campaign funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
- don_of:"raised of a <strong>$20,000</strong> goal "+PH("live figure from FundRazr"),
+ don_of:"raised of a <strong>$20,000</strong> goal "+PH("figure as of 7 Dec 2026"),
  don_btn:"Donate on FundRazr",
  contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("link"),
  legal:"This site provides education only and is not medical advice.",
+ safety:"<strong>Education, not medical advice.</strong> Psychedelic-assisted therapy is still under study and is not legal everywhere. We do not provide any substances or encourage their use. Always consult a qualified professional. "+PH("legal wording needs APS confirmation"),
  music_credit:"Ambient sound: placeholder for a free track from YouTube Audio Library (replace src in <audio id=\"ambient-audio\">).",
+ foot:"Healing, carried with care.",
+ v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
  sound_on:"Sound on", sound_off:"Play ambient sound", lang:"EN"
 },
 ar:{
@@ -366,6 +389,7 @@ ar:{
  voices_h:"أصوات عبر العصور",
  voices_p:"معالجون ومتصوفة وعلماء يتحدثون عن الروح والألم وطريق العودة إلى الاكتمال.",
  vision_h:"رؤيتنا",
+ vision_en:"At APS, we're working toward a future where psychedelic healing is safe, accessible, and culturally grounded in Arab realities. But we know this vision can't be shaped in isolation. Through community sovereignty and cultural responsiveness we collaborate to bridge the gap between psychedelic science and our region. This is a living mission meant to evolve with the wisdom, voices, and values of our community. That means YOU. What matters most to you in this movement? What values should guide psychedelic work in Arab contexts? What's missing, and what do we need to build together? Let's co-create this future!",
  vision_ar:"نحن في الجمعية العربية للسايكيدليك نعمل نحو مستقبل يكون فيه الشفاء بواسطة السايكيدليك آمنًا، ومتاحًا، ومُرسخًا في واقعنا العربي. لكن هذه الرؤية لا تُصنع بمعزل عن الآخرين. من خلال السيادة المجتمعية والاستجابة الثقافية، نتعاون لسد الفجوة بين علوم السايكيدليك ومنطقتنا. هذه رسالة حية تتطور بحكمة وأصوات وقيم مجتمعنا. هذا يعنيكم أنتم. ما الذي يهمكم أكثر في هذه الحركة؟ ما القيم التي ينبغي أن توجّه عمل السايكيدليك في السياقات العربية؟ وما المفقود، وما الذي نحتاج لبنائه معًا؟ لنبني هذا المستقبل معًا.",
  voices_note:"كل اقتباس موثّق المصدر (انظر تحته). النصوص التراثية تتحدث عن الشفاء والرحلة الداخلية، لا عن السايكيدليك.",
  press_h:"الصحافة والإعلام",
@@ -383,7 +407,7 @@ ar:{
  inv_btn:"قدّم طلب التطوع "+PH("رابط النموذج"),
  don_h:"ندرّب معالجين للمنطقة العربية",
  don_p:"تموّل حملتنا تدريبًا كاملًا على العلاج بمساعدة MDMA لـ ١٨ معالجًا يخدمون المجتمعات العربية.",
- don_of:"جُمعت من هدف <strong>$20,000</strong> "+PH("الرقم المباشر من FundRazr"),
+ don_of:"جُمعت من هدف <strong>$20,000</strong> "+PH("الرقم اعتبارًا من ٧ ديسمبر ٢٠٢٦"),
  don_btn:"تبرّع عبر FundRazr",
  safety:"<strong>تعليم، لا استشارة طبية.</strong> العلاج بمساعدة السايكيدليك ما زال قيد الدراسة وليس قانونيًا في كل مكان. لا نوفّر أي مواد ولا نشجع على تعاطيها. استشر دائمًا مختصًا مؤهلًا. "+PH("الصياغة القانونية تحتاج تأكيد الجمعية"),
  foot:"شفاءٌ يُحمَل بعناية.",
@@ -445,7 +469,6 @@ showQ(0); restart();
 /* Ambient sound: HTML5 audio element (YouTube Audio Library placeholder). Off by default. */
 const audioEl = document.getElementById('ambient-audio');
 let playing = false;
-let userHasTapped = false;
 function updateSoundButton(){
   const btn = $('#sound-toggle');
   const label = $('#sound-label');
@@ -463,24 +486,8 @@ $('#sound-toggle').onclick = async () => {
   }
   updateSoundButton();
 };
-// Try muted autoplay on load; browsers usually block it, so fall back to tap-to-unmute.
-document.addEventListener('DOMContentLoaded', () => {
-  audioEl.muted = true;
-  audioEl.play().then(() => { playing = true; userHasTapped = true; updateSoundButton(); })
-    .catch(() => { playing = false; userHasTapped = false; updateSoundButton(); });
-  // First tap anywhere unmutes and plays
-  const unlock = async () => {
-    if (userHasTapped) return;
-    userHasTapped = true;
-    audioEl.muted = false;
-    try { await audioEl.play(); playing = true; } catch (e) { console.warn('Unlock failed:', e); }
-    updateSoundButton();
-    document.removeEventListener('touchstart', unlock);
-    document.removeEventListener('click', unlock);
-  };
-  document.addEventListener('touchstart', unlock, {passive:true});
-  document.addEventListener('click', unlock, {passive:true});
-});
+// Sound is opt-in: nothing plays until the sound button is pressed.
+audioEl.volume = 0.35;
 // Pause audio when page visibility changes (optional)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) {
