@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <!-- Design language adapted from Abdullah's Neo-Memphis reference (thick ink outlines, tilted floating stickers, pill buttons with hard shadows, sound pill). Palette shifted to dusk/desert for APS. -->
 <style>
-:root{--sand:#f7efe0;--ink:#1e1633;--violet:#6a4cff;--sage:#2fb39a;--rose:#ff6b8b;--saffron:#ffbf3c;--night:#1e1633}
+:root{--sand:#f7efe0;--ink:#1e1633;--violet:#6a4cff;--sage:#208572;--rose:#c35069;--saffron:#ffbf3c;--night:#1e1633}
 *{margin:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--sand);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:500;line-height:1.6;overflow-x:clip}
@@ -87,10 +87,14 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 .collage{columns:3 260px;column-gap:26px;margin-top:2rem}
 .qcard{break-inside:avoid;margin:0 0 26px;border:3px solid var(--ink);border-radius:22px;background:var(--bgc,#fff);padding:22px 22px 16px;transform:rotate(var(--r,0deg));animation:bob 6s ease-in-out infinite alternate;animation-delay:var(--d,0s);transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s}
 .qcard:hover{transform:rotate(0) scale(1.02);box-shadow:8px 10px 0 var(--ink)}
-.qcard blockquote{font-family:'Amiri',serif;font-size:1.28rem;line-height:1.5}
-.qcard .ar-line{display:block;direction:rtl;text-align:right;font-size:1.25em;margin-bottom:.4em}
-.qcard figcaption{margin-top:.8rem;font-weight:800;font-size:.85rem}
-.qcard figcaption small{display:block;font-weight:500;opacity:.7;font-size:.75rem}
+.qcard blockquote{font-family:'Amiri',serif;font-weight:800;font-size:1.5rem;line-height:1.6}
+.qcard .ar-line{display:block;direction:rtl;text-align:right;font-weight:800;font-size:1.4em;margin-bottom:.4em}
+.qcard figcaption{margin-top:.8rem;font-weight:800;font-size:1rem}
+.qcard figcaption small{display:block;font-weight:600;opacity:.85;font-size:.85rem}
+
+/* vision */
+#vision .vision-text{text-align:center;font-size:1.1rem;line-height:1.8;max-width:820px;margin:2rem auto;padding:0 16px}
+#vision .vision-text p{margin-bottom:1.5rem}
 .era{display:inline-block;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-bottom:.7rem;background:#fff}
 .note{max-width:70ch;margin:1rem auto 0;text-align:center;font-size:.85rem;opacity:.75}
 
@@ -98,8 +102,17 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:2rem}
 .person{text-align:center}
 .avatar{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:2.2rem;color:#fff;background:var(--c);box-shadow:6px 7px 0 var(--ink)}
+.avatar-img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink)}
 .person h3{font-weight:800;font-size:1.2rem}
 .person p{opacity:.8;font-size:.95rem}
+
+/* press & media */
+.press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:2rem}
+.press-card{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:18px;text-align:center;transition:transform .28s}
+.press-card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
+.press-card iframe{border-radius:16px;width:100%;height:152px}
+.press-title{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-top:10px}
+.press-src{display:block;font-size:.8rem;opacity:.7;margin-top:4px}
 
 /* volunteer + donate */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
@@ -141,12 +154,12 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <div class="shapes" aria-hidden="true">
   <div class="shp ring"></div><div class="shp sun"></div>
   <svg class="shp star" viewBox="0 0 100 100"><g fill="#6a4cff" stroke="#1e1633" stroke-width="4"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#ffbf3c" stroke="#1e1633" stroke-width="4"/></svg>
-  <svg class="shp star2" viewBox="0 0 100 100"><g fill="#2fb39a" stroke="#1e1633" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
-  <svg class="shp squig" viewBox="0 0 140 40"><path d="M4 20 Q 21 2 38 20 T 72 20 T 106 20 T 136 20" fill="none" stroke="#ff6b8b" stroke-width="7" stroke-linecap="round"/></svg>
+  <svg class="shp star2" viewBox="0 0 100 100"><g fill="#208572" stroke="#1e1633" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+  <svg class="shp squig" viewBox="0 0 140 40"><path d="M4 20 Q 21 2 38 20 T 72 20 T 106 20 T 136 20" fill="none" stroke="#c35069" stroke-width="7" stroke-linecap="round"/></svg>
  </div>
 
  <header class="hd">
-  <a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#6a4cff" stroke="#1e1633" stroke-width="6"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg><span data-i="brand"></span></a>
+  <a class="brand" href="#top"><svg viewBox="0 0 128 128" aria-labelledby="sand-bloom-small-title sand-bloom-small-desc"><title id="sand-bloom-small-title">Sand &amp; Bloom — DRAFT placeholder logo</title><desc id="sand-bloom-small-desc">Educational content, not medical advice. Simplified Rub el Hizb and eye for header use; APS cultural and clinician approval is required before publication.</desc><defs><linearGradient id="sand-bloom-small-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5E6CA"/><stop offset="100%" stop-color="#D4A843"/></linearGradient></defs><rect width="128" height="128" rx="20" fill="#13112C"/><g fill="none" stroke="url(#sand-bloom-small-gradient)" stroke-width="6" stroke-linejoin="round"><rect x="23" y="23" width="82" height="82" rx="7"/><rect x="23" y="23" width="82" height="82" rx="7" transform="rotate(45 64 64)"/></g><path d="M29 64C43 42 85 42 99 64 85 86 43 86 29 64Z" fill="#13112C" stroke="#F5E6CA" stroke-width="5" stroke-linejoin="round"/><circle cx="64" cy="64" r="15" fill="#8B5CF6"/><circle cx="64" cy="64" r="5" fill="#F5E6CA"/></svg><span data-i="brand"></span></a>
   <nav class="jump" aria-label="Sections"><a href="#work" data-i="nav_work"></a><a href="#voices" data-i="nav_voices"></a><a href="#team" data-i="nav_team"></a><a href="#involved" data-i="nav_inv"></a></nav>
   <button class="pill lang" id="langbtn" type="button" aria-label="Switch language"></button>
  </header>
@@ -183,6 +196,14 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
+<section class="sec" id="vision">
+ <h2 data-i="vision_h"></h2>
+ <div class="vision-text">
+  <p data-i-html="vision_en"></p>
+  <p data-i-html="vision_ar"></p>
+ </div>
+</section>
+
 <section class="sec" id="voices">
  <h2 data-i="voices_h"></h2>
  <p class="lede" data-i="voices_p"></p>
@@ -193,9 +214,45 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 <section class="sec" id="team">
  <h2 data-i="team_h"></h2>
  <div class="team">
-  <div class="person"><div class="avatar" style="--c:var(--violet)">HA</div><h3 data-i="t1_n"></h3><p data-i-html="t1_r"></p></div>
-  <div class="person"><div class="avatar" style="--c:var(--sage)">NR</div><h3 data-i="t2_n"></h3><p data-i-html="t2_r"></p></div>
-  <div class="person"><div class="avatar" style="--c:var(--rose)">NR</div><h3 data-i="t3_n"></h3><p data-i-html="t3_r"></p></div>
+  <div class="person"><a href="https://www.instagram.com/hayahuascah/" target="_blank" rel="noopener"><img src="team/haya.jpg" alt="Haya Alhejailan" class="avatar-img"></a><h3 data-i="t1_n"></h3><p data-i-html="t1_r"></p></div>
+  <div class="person"><img src="team/nat.jpg" alt="Nat" class="avatar-img"><h3 data-i="t2_n"></h3><p data-i-html="t2_r"></p></div>
+  <div class="person"><a href="https://www.noorna.ca/about" target="_blank" rel="noopener"><img src="team/noor.jpg" alt="Noor" class="avatar-img"></a><h3 data-i="t3_n"></h3><p data-i-html="t3_r"></p></div>
+ </div>
+</section>
+
+<section class="sec" id="press">
+ <h2 data-i="press_h"></h2>
+ <div class="press-grid">
+  <div class="press-card embed-card">
+   <iframe src="https://open.spotify.com/embed/episode/4mv7w0xcFyuW2NSJbc1XFp" width="100%" height="152" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy"></iframe>
+  </div>
+  <div class="press-card embed-card">
+   <iframe src="https://www.youtube.com/embed/P7m0aXQfHp4" width="100%" height="152" frameborder="0" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://doubleblindmag.com/arab-psychedelic-society/" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_db1_t"></span>
+    <span class="press-src" data-i="press_db1_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://doubleblindmag.com/inside-the-arab-worlds-psychedelic-revival/" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_db2_t"></span>
+    <span class="press-src" data-i="press_db2_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://www.psychedelic-culture.net/noor-ramadhan" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_pc_t"></span>
+    <span class="press-src" data-i="press_pc_s"></span>
+   </a>
+  </div>
+  <div class="press-card link-card">
+   <a href="https://mdlbeast.com/performers/haya-alhejailan" target="_blank" rel="noopener">
+    <span class="press-title" data-i="press_mb_t"></span>
+    <span class="press-src" data-i="press_mb_s"></span>
+   </a>
+  </div>
  </div>
 </section>
 
@@ -212,7 +269,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
    <p data-i="don_p"></p>
    <div class="bar" role="img" aria-label="$1,730 of $20,000 raised"><span></span></div>
    <p><span class="big">$1,730</span> <span data-i-html="don_of"></span></p>
-   <p style="margin-top:1rem"><a class="pill rose" href="https://fundrazr.com/campaigns/82VTC8" target="_blank" rel="noopener" data-i="don_btn"></a></p>
+   <p style="margin-top:1rem"><a class="pill rose" href="https://fundrazr.com/profiles/arab-psychedelic-society" target="_blank" rel="noopener" data-i="don_btn"></a></p>
   </div>
  </div>
 </section>
@@ -224,7 +281,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label"></span></button>
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Tap for sound / تشغيل الصوت"><span id="sound-icon">🔇</span><span id="sound-label">Tap for sound / تشغيل الصوت</span></button>
 
 <footer class="ft">
  <p class="foot-line" data-i="foot"></p>
@@ -236,7 +293,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 <!-- Placeholder audio element for YouTube Audio Library track -->
 <!-- Replace the src with an actual downloaded track from YouTube Audio Library -->
-<audio id="ambient-audio" preload="none" loop>
+<audio id="ambient-audio" preload="none" loop muted>
   <!-- PLACEHOLDER: Download a free ambient track from YouTube Audio Library (https://studio.youtube.com/channel/UC/audio_library) -->
   <!-- Suggested search: "ambient", "drone", "meditation", "calm" -->
   <!-- Example: <source src="audio/ambient-placeholder.mp3" type="audio/mpeg"> -->
@@ -265,9 +322,17 @@ en:{
  w4_h:"Community", w4_p:"Safe, judgement-free spaces for conversation and support. "+PH("confirm programmes"),
  voices_h:"Voices across the ages",
  voices_p:"Healers, mystics and scientists on the soul, on suffering and on the long road back to wholeness.",
+ vision_h:"Our vision",
+ vision_en:"At APS, we're working toward a future where psychedelic healing is safe, accessible, and culturally grounded in Arab realities. But we know this vision can't be shaped in isolation. Through community sovereignty and cultural responsiveness we collaborate to bridge the gap between psychedelic science and our region. This is a living mission meant to evolve with the wisdom, voices, and values of our community. That means YOU. What matters most to you in this movement? What values should guide psychedelic work in Arab contexts? What's missing, and what do we need to build together? Let's co-create this future!",
+ vision_ar:"نحن في الجمعية العربية للسايكيدليك نعمل نحو مستقبل يكون فيه الشفاء بواسطة السايكيدليك آمنًا، ومتاحًا، ومُرسخًا في واقعنا العربي. لكن هذه الرؤية لا تُصنع بمعزل عن الآخرين. من خلال السيادة المجتمعية والاستجابة الثقافية، نتعاون لسد الفجوة بين علوم السايكيدليك ومنطقتنا. هذه رسالة حية تتطور بحكمة وأصوات وقيم مجتمعنا. هذا يعنيكم أنتم. ما الذي يهمكم أكثر في هذه الحركة؟ ما القيم التي ينبغي أن توجّه عمل السايكيدليك في السياقات العربية؟ وما المفقود، وما الذي نحتاج لبنائه معًا؟ لنبني هذا المستقبل معًا.",
  voices_note:"Every quote is sourced (see the citation under each). The classical texts speak of healing and the inner journey, not of psychedelics.",
+ press_h:"Press & Media",
+ press_db1_t:"Arab Psychedelic Society", press_db1_s:"DoubleBlind",
+ press_db2_t:"Inside the Arab World's Psychedelic Revival", press_db2_s:"DoubleBlind",
+ press_pc_t:"Noor Ramadhan", press_pc_s:"Psychedelic Culture",
+ press_mb_t:"Haya Alhejailan", press_mb_s:"MDLBEAST",
  team_h:"Founders",
- t1_n:"Haya Al-Hejailan", t1_r:"Founder. "+PH("photo + bio"),
+ t1_n:"Haya Alhejailan", t1_r:"Founder. Source: <a href=\"https://mdlbeast.com/performers/haya-alhejailan\" target=\"_blank\" rel=\"noopener\">MDLBEAST</a>. "+PH("photo + bio from APS"),
  t2_n:"Dr. Nat Rustom", t2_r:"Co-founder; Lebanese clinical psychologist and researcher. "+PH("photo"),
  t3_n:"Noor Ramadhan", t3_r:"Co-founder; trauma-informed breathwork facilitator. "+PH("photo"),
  inv_h:"Volunteer with us",
@@ -278,13 +343,10 @@ en:{
  don_p:"Our campaign funds full MDMA-assisted therapy training for 18 therapists serving Arab communities.",
  don_of:"raised of a <strong>$20,000</strong> goal "+PH("live figure from FundRazr"),
  don_btn:"Donate on FundRazr",
- safety:"<strong>Education, not medical advice.</strong> Psychedelic-assisted therapy is still being studied and is not legal everywhere. We don't provide or encourage use of substances. Always talk to a qualified professional. "+PH("legal wording to be confirmed by APS"),
- foot:"Healing, held with care.",
- v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
- contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram "+PH("@handle")+" · Substack "+PH("link"),
+ contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("link"),
  legal:"This site provides education only and is not medical advice.",
  music_credit:"Ambient sound: placeholder for a free track from YouTube Audio Library (replace src in <audio id=\"ambient-audio\">).",
- sound_on:"Sound on", sound_off:"Play ambient sound", lang:"ع"
+ sound_on:"Sound on", sound_off:"Play ambient sound", lang:"EN"
 },
 ar:{
  draft:"مسودة غير منشورة. نموذج مقترح للمراجعة فقط. العلامات الصفراء تحتاج تأكيدًا من الجمعية.",
@@ -303,7 +365,14 @@ ar:{
  w4_h:"المجتمع", w4_p:"مساحات آمنة بلا أحكام للحوار والدعم. "+PH("تأكيد البرامج"),
  voices_h:"أصوات عبر العصور",
  voices_p:"معالجون ومتصوفة وعلماء يتحدثون عن الروح والألم وطريق العودة إلى الاكتمال.",
+ vision_h:"رؤيتنا",
+ vision_ar:"نحن في الجمعية العربية للسايكيدليك نعمل نحو مستقبل يكون فيه الشفاء بواسطة السايكيدليك آمنًا، ومتاحًا، ومُرسخًا في واقعنا العربي. لكن هذه الرؤية لا تُصنع بمعزل عن الآخرين. من خلال السيادة المجتمعية والاستجابة الثقافية، نتعاون لسد الفجوة بين علوم السايكيدليك ومنطقتنا. هذه رسالة حية تتطور بحكمة وأصوات وقيم مجتمعنا. هذا يعنيكم أنتم. ما الذي يهمكم أكثر في هذه الحركة؟ ما القيم التي ينبغي أن توجّه عمل السايكيدليك في السياقات العربية؟ وما المفقود، وما الذي نحتاج لبنائه معًا؟ لنبني هذا المستقبل معًا.",
  voices_note:"كل اقتباس موثّق المصدر (انظر تحته). النصوص التراثية تتحدث عن الشفاء والرحلة الداخلية، لا عن السايكيدليك.",
+ press_h:"الصحافة والإعلام",
+ press_db1_t:"الجمعية العربية للسايكيدليك", press_db1_s:"دابل بليند",
+ press_db2_t:"النهضة النفسية في العالم العربي", press_db2_s:"دابل بليند",
+ press_pc_t:"نور رمضان", press_pc_s:"ثقافة سايكديلية",
+ press_mb_t:"هيا الحجيلان", press_mb_s:"إم دي إل بيست",
  team_h:"المؤسسون",
  t1_n:"هيا الحجيلان", t1_r:"المؤسِّسة. "+PH("صورة + نبذة"),
  t2_n:"د. نات رستم", t2_r:"شريك مؤسس؛ أخصائي نفسي إكلينيكي وباحث لبناني. "+PH("صورة"),
@@ -319,7 +388,7 @@ ar:{
  safety:"<strong>تعليم، لا استشارة طبية.</strong> العلاج بمساعدة السايكيدليك ما زال قيد الدراسة وليس قانونيًا في كل مكان. لا نوفّر أي مواد ولا نشجع على تعاطيها. استشر دائمًا مختصًا مؤهلًا. "+PH("الصياغة القانونية تحتاج تأكيد الجمعية"),
  foot:"شفاءٌ يُحمَل بعناية.",
  v1:"أخلاقي", v2:"يراعي ثقافتنا", v3:"مبني على الأدلة",
- contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام "+PH("@الحساب")+" · Substack "+PH("الرابط"),
+ contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("الرابط"),
  legal:"هذا الموقع للتعليم فقط وليس استشارة طبية.",
  music_credit:"الصوت المحيطي: عنصر نائب لمسار مجاني من مكتبة صوت YouTube (استبدل src في <audio id=\"ambient-audio\">).",
  sound_on:"الصوت يعمل", sound_off:"شغّل الصوت المحيطي", lang:"EN"
@@ -376,6 +445,7 @@ showQ(0); restart();
 /* Ambient sound: HTML5 audio element (YouTube Audio Library placeholder). Off by default. */
 const audioEl = document.getElementById('ambient-audio');
 let playing = false;
+let userHasTapped = false;
 function updateSoundButton(){
   const btn = $('#sound-toggle');
   const label = $('#sound-label');
@@ -386,18 +456,30 @@ function updateSoundButton(){
 $('#sound-toggle').onclick = async () => {
   playing = !playing;
   try {
-    if (playing) {
-      await audioEl.play();
-    } else {
-      audioEl.pause();
-      audioEl.currentTime = 0;
-    }
+    if (playing) { await audioEl.play(); } else { audioEl.pause(); audioEl.currentTime = 0; }
   } catch (e) {
     console.warn('Audio playback failed:', e);
     playing = false;
   }
   updateSoundButton();
 };
+// Try autoplay on load; browsers usually block it, so start muted and unmute on first tap.
+document.addEventListener('DOMContentLoaded', () => {
+  audioEl.play().then(() => { playing = true; userHasTapped = true; updateSoundButton(); })
+    .catch(() => { playing = false; userHasTapped = false; updateSoundButton(); });
+  // First tap anywhere unmutes and plays
+  const unlock = async () => {
+    if (userHasTapped) return;
+    userHasTapped = true;
+    audioEl.muted = false;
+    try { await audioEl.play(); playing = true; } catch (e) { console.warn('Unlock failed:', e); }
+    updateSoundButton();
+    document.removeEventListener('touchstart', unlock);
+    document.removeEventListener('click', unlock);
+  };
+  document.addEventListener('touchstart', unlock, {passive:true});
+  document.addEventListener('click', unlock, {passive:true});
+});
 // Pause audio when page visibility changes (optional)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) {
