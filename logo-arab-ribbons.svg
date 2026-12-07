@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" role="img" aria-labelledby="arab-ribbons-title arab-ribbons-desc">
+  <title id="arab-ribbons-title">Arab Ribbons — DRAFT placeholder logo</title>
+  <desc id="arab-ribbons-desc">Educational content, not medical advice. A clean vector interpretation of Abdullah's supplied ribbon reference, with Arabic and English lettering. Source artwork ownership and permission: [verify]. APS cultural and clinician approval is required before publication.</desc>
+  <defs>
+    <linearGradient id="arab-ribbons-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A99BFF"/>
+      <stop offset="100%" stop-color="#7057D9"/>
+    </linearGradient>
+    <linearGradient id="arab-ribbons-pink" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8E80FF"/>
+      <stop offset="100%" stop-color="#F07BBF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="500" rx="36" fill="#241636"/>
+
+  <!-- Original simplified ribbon construction; not a trace of the supplied raster. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 294C24 218 56 103 151 59 245 15 357 63 418 143 470 213 429 315 350 357" stroke="url(#arab-ribbons-violet)" stroke-width="24"/>
+    <path d="M53 163C121 82 229 82 302 145 374 207 414 264 452 184" stroke="url(#arab-ribbons-pink)" stroke-width="20"/>
+    <path d="M91 367C166 418 269 388 315 305 359 224 333 116 419 66" stroke="#8E80FF" stroke-width="22"/>
+    <path d="M45 252C114 314 180 298 213 237 251 166 317 135 382 172 430 200 447 251 438 296" stroke="#F07BBF" stroke-width="15"/>
+  </g>
+
+  <!-- Quiet centre preserves bilingual wordmark legibility. -->
+  <rect x="113" y="137" width="274" height="211" rx="42" fill="#241636" fill-opacity="0.94" stroke="#A99BFF" stroke-opacity="0.35" stroke-width="2"/>
+
+  <g text-anchor="middle" fill="#FFFFFF">
+    <text x="250" y="222" direction="rtl" letter-spacing="normal" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="64" font-weight="700">عربي</text>
+    <g direction="ltr" font-family="Noto Sans, sans-serif" font-weight="700">
+      <text x="250" y="268" font-size="19" letter-spacing="3">ARAB</text>
+      <text x="250" y="299" font-size="25">PSYCHEDELIC</text>
+      <text x="250" y="329" font-size="25" letter-spacing="2">SOCIETY</text>
+    </g>
+  </g>
+
+  <g font-family="Noto Sans, sans-serif" text-anchor="middle">
+    <text x="250" y="438" fill="#F07BBF" font-size="20" font-weight="700">DRAFT</text>
+    <rect x="48" y="452" width="404" height="32" rx="16" fill="#241636"/>
+    <text x="250" y="474" fill="#FFFFFF" font-size="14">Educational content, not medical advice</text>
+  </g>
+</svg>
