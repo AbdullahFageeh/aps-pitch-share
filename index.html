@@ -100,6 +100,8 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 /* quote collage */
 .collage{columns:3 260px;column-gap:26px;margin-top:2rem}
+.more-wrap{text-align:center;margin-top:.6rem}
+#moreq{display:none}
 .qcard{break-inside:avoid;margin:0 0 26px;border:3px solid var(--ink);border-radius:22px;background:var(--bgc,#fff);padding:22px 22px 16px;transform:rotate(var(--r,0deg));animation:bob 6s ease-in-out infinite alternate;animation-delay:var(--d,0s);transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s}
 .qcard:hover{transform:rotate(0) scale(1.02);box-shadow:8px 10px 0 var(--ink)}
 .qcard blockquote{font-family:'Amiri',serif;font-weight:800;font-size:1.5rem;line-height:1.6}
@@ -160,6 +162,12 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 @keyframes eq{to{height:14px}}
 
 @media (max-width:820px){.split{grid-template-columns:1fr}nav.jump{display:none}.star,.star2,.squig{display:none}}
+@media (max-width:820px){
+ .collage.collapsed .qcard:nth-child(n+7){display:none}
+ .collage.collapsed ~ .more-wrap #moreq{display:inline-flex}
+ .safety-sec{padding-bottom:8px}
+ .ft{margin-top:16px;padding-top:40px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -224,6 +232,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <h2 data-i="voices_h"></h2>
  <p class="lede" data-i="voices_p"></p>
  <div class="collage" id="collage"></div>
+ <div class="more-wrap"><button class="pill" id="moreq" type="button" data-i="more_q"></button></div>
  <p class="note" data-i="voices_note"></p>
 </section>
 
@@ -294,7 +303,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec safety-sec" style="padding-top:0">
  <div class="safety">
   <svg viewBox="0 0 24 24" fill="none" stroke="#1e1633" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
   <p data-i-html="safety"></p>
@@ -346,6 +355,7 @@ en:{
  vision_en:"At APS, we're working toward a future where psychedelic healing is safe, accessible, and culturally grounded in Arab realities. But we know this vision can't be shaped in isolation. Through community sovereignty and cultural responsiveness we collaborate to bridge the gap between psychedelic science and our region. This is a living mission meant to evolve with the wisdom, voices, and values of our community. That means YOU. What matters most to you in this movement? What values should guide psychedelic work in Arab contexts? What's missing, and what do we need to build together? Let's co-create this future!",
  vision_ar:"نحن في الجمعية العربية للسايكيدليك نعمل نحو مستقبل يكون فيه الشفاء بواسطة السايكيدليك آمنًا، ومتاحًا، ومُرسخًا في واقعنا العربي. لكن هذه الرؤية لا تُصنع بمعزل عن الآخرين. من خلال السيادة المجتمعية والاستجابة الثقافية، نتعاون لسد الفجوة بين علوم السايكيدليك ومنطقتنا. هذه رسالة حية تتطور بحكمة وأصوات وقيم مجتمعنا. هذا يعنيكم أنتم. ما الذي يهمكم أكثر في هذه الحركة؟ ما القيم التي ينبغي أن توجّه عمل السايكيدليك في السياقات العربية؟ وما المفقود، وما الذي نحتاج لبنائه معًا؟ لنبني هذا المستقبل معًا.",
  voices_note:"Every quote is sourced (see the citation under each). The classical texts speak of healing and the inner journey, not of psychedelics.",
+ more_q:"Show all 9 quotes",
  press_h:"Press & Media",
  press_db1_t:"Arab Psychedelic Society", press_db1_s:"DoubleBlind",
  press_db2_t:"Inside the Arab World's Psychedelic Revival", press_db2_s:"DoubleBlind",
@@ -392,6 +402,7 @@ ar:{
  vision_en:"At APS, we're working toward a future where psychedelic healing is safe, accessible, and culturally grounded in Arab realities. But we know this vision can't be shaped in isolation. Through community sovereignty and cultural responsiveness we collaborate to bridge the gap between psychedelic science and our region. This is a living mission meant to evolve with the wisdom, voices, and values of our community. That means YOU. What matters most to you in this movement? What values should guide psychedelic work in Arab contexts? What's missing, and what do we need to build together? Let's co-create this future!",
  vision_ar:"نحن في الجمعية العربية للسايكيدليك نعمل نحو مستقبل يكون فيه الشفاء بواسطة السايكيدليك آمنًا، ومتاحًا، ومُرسخًا في واقعنا العربي. لكن هذه الرؤية لا تُصنع بمعزل عن الآخرين. من خلال السيادة المجتمعية والاستجابة الثقافية، نتعاون لسد الفجوة بين علوم السايكيدليك ومنطقتنا. هذه رسالة حية تتطور بحكمة وأصوات وقيم مجتمعنا. هذا يعنيكم أنتم. ما الذي يهمكم أكثر في هذه الحركة؟ ما القيم التي ينبغي أن توجّه عمل السايكيدليك في السياقات العربية؟ وما المفقود، وما الذي نحتاج لبنائه معًا؟ لنبني هذا المستقبل معًا.",
  voices_note:"كل اقتباس موثّق المصدر (انظر تحته). النصوص التراثية تتحدث عن الشفاء والرحلة الداخلية، لا عن السايكيدليك.",
+ more_q:"عرض كل الاقتباسات (٩)",
  press_h:"الصحافة والإعلام",
  press_db1_t:"الجمعية العربية للسايكيدليك", press_db1_s:"دابل بليند",
  press_db2_t:"النهضة النفسية في العالم العربي", press_db2_s:"دابل بليند",
@@ -452,6 +463,8 @@ function render(){
 // collage
 const rots=[-2.2,1.6,-1,2.4,-1.8,1.2,-2.6,1.9,-.8];
 $('#collage').innerHTML = Q.map((q,i)=>`<figure class="qcard" style="--r:${rots[i]}deg;--d:${-i*.7}s;--bgc:${q.bg}"><span class="era">${q.era}</span><blockquote>${q.ar?`<span class="ar-line" lang="ar">${q.ar}</span>`:''}<span lang="en" dir="ltr" class="en-line">${q.en}</span></blockquote><figcaption>${q.who}<small>${q.src}</small></figcaption></figure>`).join('');
+if(matchMedia('(max-width:820px)').matches) $('#collage').classList.add('collapsed');
+$('#moreq').onclick=()=>$('#collage').classList.remove('collapsed');
 // oracle rotator
 let qi=0, timer;
 const dots=$('#qdots'); dots.innerHTML=Q.map((_,i)=>`<button type="button" aria-label="Quote ${i+1}"></button>`).join('');

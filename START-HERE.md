@@ -1,7 +1,7 @@
 # What to show at the meeting (in this order)
 
 1. `dashboard.html` — the one-page visual board: process, deliverables, both logos. Open in any browser.
-2. `aps-website-v2.html` — the pitch page (EN/AR toggle). Everything a reader interacts with.
+2. `index.html` — the pitch page (EN/AR toggle). Everything a reader interacts with. (`aps-website-v2.html` is now just a redirect to it.)
 3. `logo-revised-1.svg` — recommended placeholder mark (Sand & Bloom).
 4. `logo-revised-2.svg` — alternate mark (Indigo Eye).
 5. `kit/` — content calendar (8 weeks), Arabic QA report, fact-check report, README, pitch email, carousel + FAQ slides.
