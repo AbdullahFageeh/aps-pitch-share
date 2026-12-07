@@ -381,14 +381,9 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  <p class="mut" data-i="music_credit"></p>
 </footer>
 
-<!-- Placeholder audio element for YouTube Audio Library track -->
-<!-- Replace the src with an actual downloaded track from YouTube Audio Library -->
+<!-- Ambient loop: original oud, ney and frame-drum track generated for this mock-up -->
 <audio id="ambient-audio" preload="auto" loop>
-  <!-- PLACEHOLDER: Download a free ambient track from YouTube Audio Library (https://studio.youtube.com/channel/UC/audio_library) -->
-  <!-- Suggested search: "ambient", "drone", "meditation", "calm" -->
-  <!-- Example: <source src="audio/ambient-placeholder.mp3" type="audio/mpeg"> -->
-  <!-- Current: Free test track from SoundHelix (replace with YouTube Audio Library track) -->
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  <source src="audio/aps-ambient.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 
@@ -451,7 +446,7 @@ en:{
  contact:"© Arab Psychedelic Society · Fiscally sponsored by The Nowak Society · Contact: "+PH("official APS email")+" · Instagram <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("link"),
  legal:"This site provides education only and is not medical advice.",
  safety:"<strong>Education, not medical advice.</strong> Psychedelic-assisted therapy is still under study and is not legal everywhere. We do not provide any substances or encourage their use. Always consult a qualified professional. "+PH("legal wording needs APS confirmation"),
- music_credit:"Ambient sound: placeholder for a free track from YouTube Audio Library (replace src in <audio id=\"ambient-audio\">).",
+ music_credit:"Ambient sound: an original oud and ney loop, generated for this mock-up (draft).",
  foot:"Healing, carried with care.",
  v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
  sound_on:"On", sound_off:"Off", lang:"EN"
@@ -514,7 +509,7 @@ ar:{
  v1:"أخلاقي", v2:"يراعي ثقافتنا", v3:"مبني على الأدلة",
  contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("الرابط"),
  legal:"هذا الموقع للتعليم فقط وليس استشارة طبية.",
- music_credit:"الصوت المحيطي: عنصر نائب لمسار مجاني من مكتبة صوت YouTube (استبدل src في <audio id=\"ambient-audio\">).",
+ music_credit:"الصوت المحيطي: مقطع عود وناي أصلي أُنشئ لهذا النموذج (مسودة).",
  sound_on:"مفعّل", sound_off:"متوقف", lang:"EN"
 }};
 
@@ -581,15 +576,36 @@ function updateSoundButton(){
 $('#sound-toggle').onclick = async () => {
   playing = !playing;
   try {
-    if (playing) { await audioEl.play(); } else { audioEl.pause(); audioEl.currentTime = 0; }
+    if (playing) { audioEl.muted = false; await audioEl.play(); } else { audioEl.pause(); audioEl.currentTime = 0; }
   } catch (e) {
     console.warn('Audio playback failed:', e);
     playing = false;
   }
   updateSoundButton();
 };
-// Sound is opt-in: nothing plays until the sound button is pressed.
 audioEl.volume = 0.35;
+// On by default. Browsers block autoplay until a gesture: try audible playback,
+// then muted playback, and start or unmute at the first tap, click, key or scroll.
+function firstGestureUnlock(){
+  const events = ['pointerdown','keydown','touchstart','scroll'];
+  const unlock = e => {
+    if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return;
+    audioEl.muted = false;
+    if (audioEl.paused) {
+      audioEl.play().then(()=>{ playing = true; updateSoundButton(); }).catch(()=>{});
+    }
+    events.forEach(ev=>document.removeEventListener(ev, unlock));
+  };
+  events.forEach(ev=>document.addEventListener(ev, unlock, {passive:true}));
+}
+(function startAudio(){
+  audioEl.play().then(()=>{ playing = true; updateSoundButton(); })
+    .catch(()=>{
+      audioEl.muted = true;
+      audioEl.play().then(()=>{ playing = true; updateSoundButton(); firstGestureUnlock(); })
+        .catch(()=>{ playing = false; updateSoundButton(); firstGestureUnlock(); });
+    });
+})();
 // Pause audio when page visibility changes (optional)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) {
