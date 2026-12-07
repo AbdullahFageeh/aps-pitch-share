@@ -556,9 +556,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function restart(){clearInterval(timer); if(!reduce) timer=setInterval(()=>showQ(qi+1),8000);}
 showQ(0); restart();
 
-/* Ambient sound: HTML5 audio element (YouTube Audio Library placeholder). Off by default. */
+/* Ambient sound: HTML5 audio element. On by default; the control panel can switch it off. */
 const audioEl = document.getElementById('ambient-audio');
-let playing = false;
+let playing = false;      // audio is actually running
+let muted = false;        // the visitor (or the control panel) asked for silence
 function updateSoundButton(){
   const btn = $('#sound-toggle');
   const label = $('#sound-label');
@@ -566,26 +567,40 @@ function updateSoundButton(){
   btn.setAttribute('aria-pressed', playing);
   label.textContent = playing ? d.sound_on : d.sound_off;
 }
-$('#sound-toggle').onclick = async () => {
-  playing = !playing;
+async function startAudio(){
+  if (muted) return false;
   try {
-    if (playing) { audioEl.muted = false; await audioEl.play(); } else { audioEl.pause(); audioEl.currentTime = 0; }
+    audioEl.muted = false;
+    await audioEl.play();
+    playing = true;
   } catch (e) {
-    console.warn('Audio playback failed:', e);
     playing = false;
   }
   updateSoundButton();
+  return playing;
+}
+function stopAudio(reset){
+  audioEl.pause();
+  if (reset) audioEl.currentTime = 0;
+  playing = false;
+  updateSoundButton();
+}
+$('#sound-toggle').onclick = async () => {
+  if (playing) { muted = true; stopAudio(true); }
+  else { muted = false; await startAudio(); }
 };
+// Browsers block sound until the visitor touches the page. Retry on the first interaction.
+const firstGesture = (e) => { if (e && e.target && e.target.closest && e.target.closest('#sound-toggle')) return; if (!muted && !playing) startAudio(); };
+['pointerdown','keydown','touchstart'].forEach(ev => window.addEventListener(ev, firstGesture, { passive: true }));
+window.__APS_SET_MUSIC = (on) => { muted = !on; if (on) startAudio(); else stopAudio(false); };
 audioEl.volume = 0.35;
-// Sound is off by default. Visitors can start it manually with the sound toggle.
+// Music is on by default.
+startAudio();
 updateSoundButton();
-// Pause audio when page visibility changes (optional)
+// Pause while the tab is hidden, resume when it comes back.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && playing) {
-    audioEl.pause();
-    playing = false;
-    updateSoundButton();
-  }
+  if (document.hidden && playing) { audioEl.pause(); playing = false; updateSoundButton(); }
+  else if (!document.hidden && !playing && !muted) startAudio();
 });
 $('#langbtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; render(); };
 render();

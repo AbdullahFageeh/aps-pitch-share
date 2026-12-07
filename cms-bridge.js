@@ -172,6 +172,8 @@
     var f = c.footer || {};
     setText(T, "foot", f.lineEn, f.lineAr);
 
+    if (typeof s.musicEnabled === "boolean" && window.__APS_SET_MUSIC) window.__APS_SET_MUSIC(s.musicEnabled);
+
     render();
     renderFounders(c, T);
     renderResearch(c, T);
