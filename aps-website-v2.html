@@ -293,7 +293,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 <!-- Placeholder audio element for YouTube Audio Library track -->
 <!-- Replace the src with an actual downloaded track from YouTube Audio Library -->
-<audio id="ambient-audio" preload="none" loop muted>
+<audio id="ambient-audio" preload="auto" loop>
   <!-- PLACEHOLDER: Download a free ambient track from YouTube Audio Library (https://studio.youtube.com/channel/UC/audio_library) -->
   <!-- Suggested search: "ambient", "drone", "meditation", "calm" -->
   <!-- Example: <source src="audio/ambient-placeholder.mp3" type="audio/mpeg"> -->
@@ -463,8 +463,9 @@ $('#sound-toggle').onclick = async () => {
   }
   updateSoundButton();
 };
-// Try autoplay on load; browsers usually block it, so start muted and unmute on first tap.
+// Try muted autoplay on load; browsers usually block it, so fall back to tap-to-unmute.
 document.addEventListener('DOMContentLoaded', () => {
+  audioEl.muted = true;
   audioEl.play().then(() => { playing = true; userHasTapped = true; updateSoundButton(); })
     .catch(() => { playing = false; userHasTapped = false; updateSoundButton(); });
   // First tap anywhere unmutes and plays
