@@ -116,6 +116,14 @@ section.block{margin-top:74px}
 footer.foot{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:13px}
 footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
 
+/* print-only link list and note */
+.print-links,.print-note{display:none}
+.linktable{width:100%;border-collapse:collapse;font-size:11px}
+.linktable th{text-align:left;background:#efeafb;color:var(--violet);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1px solid #d9d1ea}
+.linktable td{padding:6px 8px;border:1px solid #e3dccd;vertical-align:top}
+.linktable td:first-child{width:33%;font-weight:700}
+.linktable a{color:var(--violet);text-decoration:none;word-break:break-all}
+
 @media (max-width:960px){
   .hero{grid-template-columns:1fr}
   .hero-card{transform:none;max-width:420px}
@@ -136,13 +144,20 @@ footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
   footer.foot{display:block}
 }
 @media print{
-  .topbar,.actions,.nav{display:none}
+  .topbar,.nav{display:none}
   body{background:#fff}
   section.block{margin-top:28px}
   .section-head{break-after:avoid}
   .hero{padding-top:0}
   .screen,.card,.run-row{break-inside:avoid;box-shadow:none}
   a{text-decoration:none;color:#000}
+  .actions{display:flex;gap:8px;margin-top:10px}
+  .actions .btn{border:1px solid #332d78;box-shadow:none;background:#fff;color:#332d78;padding:5px 9px;font-size:10.5px}
+  .actions .btn:hover{transform:none}
+  .print-note{display:block;margin-top:14px;padding:9px 12px;border:1px solid #d9d1ea;background:#f3efff;border-radius:8px;font-size:10.5px;color:#332d78}
+  .print-links{display:block;break-before:page;margin-top:0}
+  .print-links h2{font-size:24px}
+  .print-links .section-head{margin-bottom:10px}
 }
 </style>
 </head>
@@ -176,6 +191,7 @@ footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
         <a class="btn alt" href="https://abdullahfageeh.github.io/aps-pitch-share/" target="_blank" rel="noopener">Open the live website</a>
         <a class="btn ghost" href="#cms">See the control panel</a>
       </div>
+      <p class="print-note"><strong>Reading this as a PDF?</strong> Every underlined item is a live link. If your viewer blocks links, the full address list is on the last page — type any address into a browser.</p>
     </div>
     <aside class="hero-card">
       <div class="label">At a glance</div>
@@ -392,6 +408,38 @@ footer.foot a{color:var(--violet);font-weight:700;text-decoration:none}
       <div class="decision"><b>Confirm who owns the volunteer form and inbox</b><span>Applications currently go to the APS Google Form. APS decides who reviews them and how fast.</span></div>
       <div class="decision"><b>Choose where this lives permanently</b><span>Stay on the current free address, or move to an APS domain. That decision also sets where the control panel is deployed.</span></div>
     </div>
+  </section>
+
+  <section class="block print-links" id="linklist">
+    <div class="section-head">
+      <div><span class="num">09 / LINKS</span><h2>Every link in this pack</h2></div>
+      <p>Click any address, or copy it into a browser. All links were checked on 7 December 2026.</p>
+    </div>
+    <table class="linktable">
+      <thead><tr><th>What it is</th><th>Address</th></tr></thead>
+      <tbody>
+        <tr><td>This meeting pack (web version)</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/meeting/">https://abdullahfageeh.github.io/aps-pitch-share/meeting/</a></td></tr>
+        <tr><td>Live APS website</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/">https://abdullahfageeh.github.io/aps-pitch-share/</a></td></tr>
+        <tr><td>Project board</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/project-board.html">https://abdullahfageeh.github.io/aps-pitch-share/project-board.html</a></td></tr>
+        <tr><td>Volunteer kit gallery</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/">https://abdullahfageeh.github.io/aps-pitch-share/kit/</a></td></tr>
+        <tr><td>Posting timetable</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/posting-timetable.html">https://abdullahfageeh.github.io/aps-pitch-share/kit/posting-timetable.html</a></td></tr>
+        <tr><td>Eight-week content calendar (CSV)</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/04-content-calendar-8-weeks.csv">https://abdullahfageeh.github.io/aps-pitch-share/kit/04-content-calendar-8-weeks.csv</a></td></tr>
+        <tr><td>Story and post designs</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/story-posts.html">https://abdullahfageeh.github.io/aps-pitch-share/kit/story-posts.html</a></td></tr>
+        <tr><td>Yellow + purple FAQ card (full size)</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/faq1.png">https://abdullahfageeh.github.io/aps-pitch-share/kit/faq1.png</a></td></tr>
+        <tr><td>Carousel cover (full size)</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/kit/carousel-slide1.png">https://abdullahfageeh.github.io/aps-pitch-share/kit/carousel-slide1.png</a></td></tr>
+        <tr><td>Arabic QA report</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/arabic-qa-report.html">https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/arabic-qa-report.html</a></td></tr>
+        <tr><td>Fact-check report</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/fact-check-report.html">https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/fact-check-report.html</a></td></tr>
+        <tr><td>Pitch email</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/pitch-email.html">https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/pitch-email.html</a></td></tr>
+        <tr><td>Kit guide</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/kit-guide.html">https://abdullahfageeh.github.io/aps-pitch-share/meeting/docs/kit-guide.html</a></td></tr>
+        <tr><td>Logo comparison</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/logo-comparison.html">https://abdullahfageeh.github.io/aps-pitch-share/logo-comparison.html</a></td></tr>
+        <tr><td>Colour comparison</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/color-comparison.html">https://abdullahfageeh.github.io/aps-pitch-share/color-comparison.html</a></td></tr>
+        <tr><td>Website repository</td><td><a href="https://github.com/AbdullahFageeh/aps-pitch-share">https://github.com/AbdullahFageeh/aps-pitch-share</a></td></tr>
+        <tr><td>Control panel repository (private)</td><td><a href="https://github.com/AbdullahFageeh/aps-control-panel">https://github.com/AbdullahFageeh/aps-control-panel</a></td></tr>
+        <tr><td>Volunteer application form</td><td><a href="https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform">https://docs.google.com/forms/d/e/1FAIpQLSf6aXbrBKzg83o4gJu-sREYRGJejyDKkiKDLMjqD8WyI9t_gg/viewform</a></td></tr>
+        <tr><td>APS fundraiser page</td><td><a href="https://fundrazr.com/profiles/arab-psychedelic-society">https://fundrazr.com/profiles/arab-psychedelic-society</a></td></tr>
+        <tr><td>Project readme</td><td><a href="https://abdullahfageeh.github.io/aps-pitch-share/README.md">https://abdullahfageeh.github.io/aps-pitch-share/README.md</a></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <footer class="foot">
