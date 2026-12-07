@@ -132,6 +132,16 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 .press-title{display:block;font-weight:800;font-size:1rem;line-height:1.4;margin-top:10px}
 .press-src{display:block;font-size:.8rem;opacity:.7;margin-top:4px}
 
+/* research updates */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:2rem}
+.news-card{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:.45rem;transition:transform .28s,box-shadow .28s}
+.news-card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
+.news-date{align-self:flex-start;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:var(--saffron)}
+[dir=rtl] .news-date{letter-spacing:normal}
+.news-card h3{font-weight:800;font-size:1.08rem;line-height:1.3}
+.news-card p{font-size:.92rem;opacity:.85}
+.news-src{margin-top:auto;padding-top:.4rem;font-size:.8rem;font-weight:800;color:var(--violet)}
+
 /* volunteer + donate */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
 .panel{border:4px solid var(--ink);border-radius:30px;padding:clamp(24px,4vw,40px);box-shadow:8px 10px 0 var(--ink)}
@@ -285,6 +295,38 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
+<section class="sec" id="research">
+ <h2 data-i="research_h"></h2>
+ <p class="lede" data-i="research_p"></p>
+ <div class="news-grid">
+  <article class="news-card">
+   <span class="news-date" data-i="r1_d"></span>
+   <h3 data-i="r1_t"></h3>
+   <p data-i="r1_b"></p>
+   <a class="news-src" href="https://ir.compasspathways.com/News--Events-/news/news-details/2026/Compass-Pathways-Successfully-Achieves-Primary-Endpoint-in-Second-Phase-3-Trial-Evaluating-COMP360-Psilocybin-for-Treatment-Resistant-Depression/default.aspx" target="_blank" rel="noopener">Compass Pathways</a>
+  </article>
+  <article class="news-card">
+   <span class="news-date" data-i="r2_d"></span>
+   <h3 data-i="r2_t"></h3>
+   <p data-i="r2_b"></p>
+   <a class="news-src" href="https://www.seattletimes.com/business/fda-plans-ultra-fast-review-of-three-psychedelic-drugs-following-trump-directive/" target="_blank" rel="noopener">Associated Press</a>
+  </article>
+  <article class="news-card">
+   <span class="news-date" data-i="r3_d"></span>
+   <h3 data-i="r3_t"></h3>
+   <p data-i="r3_b"></p>
+   <a class="news-src" href="https://www.hcplive.com/view/mdma-assisted-therapy-nda-resubmitted-fda-ptsd" target="_blank" rel="noopener">HCPLive</a>
+  </article>
+  <article class="news-card">
+   <span class="news-date" data-i="r4_d"></span>
+   <h3 data-i="r4_t"></h3>
+   <p data-i="r4_b"></p>
+   <a class="news-src" href="https://news.ohsu.edu/2026/08/19/study-finds-sustained-benefit-for-people-using-oregon-psilocybin-services" target="_blank" rel="noopener">OHSU</a>
+  </article>
+ </div>
+ <p class="note" data-i="research_note"></p>
+</section>
+
 <section class="sec" id="watch">
  <h2 data-i="watch_h"></h2>
  <p class="lede" data-i="watch_p"></p>
@@ -329,7 +371,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Tap for sound / تشغيل الصوت"><span id="sound-icon">🔇</span><span id="sound-label">Tap for sound / تشغيل الصوت</span></button>
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Ambient sound on or off"><span id="sound-icon" aria-hidden="true">🎵</span><span id="sound-label">Off</span></button>
 
 <footer class="ft">
  <p class="foot-line" data-i="foot"></p>
@@ -380,6 +422,13 @@ en:{
  press_db2_t:"Inside the Arab World's Psychedelic Revival", press_db2_s:"DoubleBlind",
  press_pc_t:"Noor Ramadhan", press_pc_s:"Psychedelic Culture",
  press_mb_t:"Haya Alhejailan", press_mb_s:"MDLBEAST",
+ research_h:"Latest in psychedelic research",
+ research_p:"Four developments from 2026 worth knowing about.",
+ r1_d:"Feb 2026", r1_t:"Psilocybin clears a second phase 3 trial", r1_b:"Compass Pathways' COMP006 met its main endpoint: a 3.8-point MADRS advantage for 25 mg over 1 mg at six weeks (p<0.001).",
+ r2_d:"Apr 2026", r2_t:"FDA fast-tracks psychedelic reviews", r2_b:"After a presidential executive order, the FDA gave priority review vouchers to two psilocybin developers and one methylone developer, cutting reviews from months to weeks.",
+ r3_d:"Aug 2026", r3_t:"MDMA therapy refiled for PTSD", r3_b:"Resilient Pharmaceuticals, formerly Lykos, resubmitted its application without a new phase 3 trial, reopening the FDA's review.",
+ r4_d:"Aug 2026", r4_t:"Oregon's first real-world results", r4_b:"In an OHSU study of 346 clients at licensed psilocybin centers, 91.5% reported benefit at one month, and depression, anxiety and PTSD symptoms fell at three months.",
+ research_note:"Updated 7 December 2026. These are short summaries — follow the links for the full results.",
  watch_h:"Recommended watching",
  watch_p:"Two starting points if you want to go deeper.",
  watch_net_t:"How to Change Your Mind",
@@ -405,7 +454,7 @@ en:{
  music_credit:"Ambient sound: placeholder for a free track from YouTube Audio Library (replace src in <audio id=\"ambient-audio\">).",
  foot:"Healing, carried with care.",
  v1:"Ethical", v2:"Culturally attuned", v3:"Evidence-based",
- sound_on:"Sound on", sound_off:"Play ambient sound", lang:"EN"
+ sound_on:"On", sound_off:"Off", lang:"EN"
 },
 ar:{
  draft:"مسودة غير منشورة. نموذج مقترح للمراجعة فقط. العلامات الصفراء تحتاج تأكيدًا من الجمعية.",
@@ -434,6 +483,13 @@ ar:{
  press_db2_t:"النهضة النفسية في العالم العربي", press_db2_s:"دابل بليند",
  press_pc_t:"نور رمضان", press_pc_s:"ثقافة سايكديلية",
  press_mb_t:"هيا الحجيلان", press_mb_s:"إم دي إل بيست",
+ research_h:"أحدث أبحاث السايكيدليك",
+ research_p:"أربعة تطورات من عام ٢٠٢٦ تستحق المعرفة.",
+ r1_d:"فبراير ٢٠٢٦", r1_t:"بسيلوسيبين يجتاز تجربته الثالثة الثانية", r1_b:"حقّقت تجربة COMP006 هدفها الأساسي: فرق ٣٫٨ نقاط على مقياس MADRS لصالح جرعة ٢٥ ملغ مقابل ١ ملغ بعد ستة أسابيع (p<0.001).",
+ r2_d:"أبريل ٢٠٢٦", r2_t:"FDA تسرّع مراجعة الأدوية السايكيديلية", r2_b:"بعد أمر تنفيذي رئاسي، منحت الوكالة قسائم مراجعة ذات أولوية لمطوّري بسيلوسيبين اثنين ومطوّر ميثيلون، ما يقلّص المراجعة من أشهر إلى أسابيع.",
+ r3_d:"أغسطس ٢٠٢٦", r3_t:"إعادة تقديم طلب علاج MDMA لاضطراب ما بعد الصدمة", r3_b:"أعادت Resilient Pharmaceuticals (ليكوس سابقًا) تقديم طلبها دون تجربة مرحلة ثالثة جديدة، ما يعيد فتح المراجعة لدى الوكالة.",
+ r4_d:"أغسطس ٢٠٢٦", r4_t:"أول نتائج واقعية من أوريغون", r4_b:"في دراسة OHSU شملت ٣٤٦ عميلًا في مراكز مرخّصة، أفاد ٩١٫٥٪ بفائدة بعد شهر، وتراجعت أعراض الاكتئاب والقلق والصدمة بعد ثلاثة أشهر.",
+ research_note:"آخر تحديث ٧ ديسمبر ٢٠٢٦. هذه ملخصات قصيرة — اتبع الروابط للاطلاع على النتائج الكاملة.",
  watch_h:"مشاهدة مقترحة",
  watch_p:"نقطتا بداية إن أردت التعمّق أكثر.",
  watch_net_t:"How to Change Your Mind",
@@ -459,7 +515,7 @@ ar:{
  contact:"© الجمعية العربية للسايكيدليك · برعاية مالية من The Nowak Society · التواصل: "+PH("البريد الرسمي")+" · إنستغرام <a href=\"https://www.instagram.com/arabpsychedelicsociety/\" target=\"_blank\" rel=\"noopener\">@arabpsychedelicsociety</a> · Substack "+PH("الرابط"),
  legal:"هذا الموقع للتعليم فقط وليس استشارة طبية.",
  music_credit:"الصوت المحيطي: عنصر نائب لمسار مجاني من مكتبة صوت YouTube (استبدل src في <audio id=\"ambient-audio\">).",
- sound_on:"الصوت يعمل", sound_off:"شغّل الصوت المحيطي", lang:"EN"
+ sound_on:"مفعّل", sound_off:"متوقف", lang:"EN"
 }};
 
 /* Quotes: every one checked against a source (URL in the comment above each). */
