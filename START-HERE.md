@@ -14,6 +14,12 @@
 4. Verified fundraiser figure + link (current FundRazr figure is unverified).
 5. The Arabic-subtitled sample clip — no owner yet; APS source footage needed.
 
+# Repos
+
+1. This repo (`aps-pitch-share`) is the canonical site and the only one to edit. Live at https://abdullahfageeh.github.io/aps-pitch-share/
+2. Branch `archive/aps-preview` holds the full history of the older `aps-preview-ad5a39` repo (6 commits, 30 Nov 2026), kept for reference only.
+3. The GitLab copy at gitlab.dalahmas.com/Dullah/aps-pitch is not merged yet.
+
 # Two decisions only Abdullah can make tonight
 
 1. Logo pick: revised 1 (recommended) or revised 2.
