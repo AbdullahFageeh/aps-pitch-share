@@ -173,6 +173,7 @@
     setText(T, "foot", f.lineEn, f.lineAr);
 
     if (typeof s.musicEnabled === "boolean" && window.__APS_SET_MUSIC) window.__APS_SET_MUSIC(s.musicEnabled);
+    if (s.musicUrl && window.__APS_SET_TRACK) window.__APS_SET_TRACK(s.musicUrl);
 
     render();
     renderFounders(c, T);

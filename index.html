@@ -169,6 +169,12 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 
 .sound-toggle{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:999px;background:var(--saffron);color:var(--ink);padding:10px 16px;min-height:48px;box-shadow:4px 5px 0 var(--violet);cursor:pointer;font:inherit;font-size:.85rem;font-weight:800;transition:transform .18s,box-shadow .18s}
 .sound-toggle:hover{transform:translate(-2px,-2px);box-shadow:6px 7px 0 var(--violet)}
+.sound-dock{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px}
+.sound-dock .sound-toggle{position:static}
+.sound-next{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);box-shadow:4px 5px 0 var(--violet);cursor:pointer;font-size:1.05rem;transition:transform .18s,box-shadow .18s}
+.sound-next:hover{transform:translate(-2px,-2px);box-shadow:6px 7px 0 var(--violet)}
+.now-playing{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.now-playing.show{opacity:1;transform:none}
 .sound-toggle[aria-pressed=true]{background:var(--sage);color:#fff}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;height:4px;background:currentColor;border-radius:2px}
@@ -366,7 +372,11 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
  </div>
 </section>
 
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Ambient sound on or off"><span id="sound-icon" aria-hidden="true">🎵</span><span id="sound-label">Off</span></button>
+<div class="sound-dock">
+ <span id="now-playing" class="now-playing" aria-live="polite"></span>
+ <button id="track-next" class="sound-next" type="button" aria-label="Next ambient track" title="Next track">⏭</button>
+ <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Ambient sound on or off"><span id="sound-icon" aria-hidden="true">🎵</span><span id="sound-label">Off</span></button>
+</div>
 
 <footer class="ft">
  <p class="foot-line" data-i="foot"></p>
@@ -377,10 +387,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 </footer>
 
 <!-- Ambient loop: original oud, ney and frame-drum track generated for this mock-up -->
-<audio id="ambient-audio" preload="auto" loop>
-  <source src="audio/aps-ambient.mp3" type="audio/mpeg">
-  Your browser does not support the audio element.
-</audio>
+<audio id="ambient-audio" preload="auto" loop src="audio/aps-ambient.mp3"></audio>
 
 <script>
 const PH = t => `<span class="ph">${t}</span>`;
@@ -590,9 +597,49 @@ $('#sound-toggle').onclick = async () => {
   else { muted = false; await startAudio(); }
 };
 // Browsers block sound until the visitor touches the page. Retry on the first interaction.
-const firstGesture = (e) => { if (e && e.target && e.target.closest && e.target.closest('#sound-toggle')) return; if (!muted && !playing) startAudio(); };
+const firstGesture = (e) => { if (e && e.target && e.target.closest && e.target.closest('.sound-dock')) return; if (!muted && !playing) startAudio(); };
 ['pointerdown','keydown','touchstart'].forEach(ev => window.addEventListener(ev, firstGesture, { passive: true }));
 window.__APS_SET_MUSIC = (on) => { muted = !on; if (on) startAudio(); else stopAudio(false); };
+const TRACKS = [
+  { src: 'audio/aps-ambient.mp3', en: 'Oud & Ney', ar: 'عود وناي' },
+  { src: 'audio/aps-hijaz-dawn.mp3', en: 'Hijaz Dawn', ar: 'فجر الحجاز' },
+  { src: 'audio/aps-desert-dusk.mp3', en: 'Desert Dusk', ar: 'غروب الصحراء' },
+  { src: 'audio/aps-qanun-drift.mp3', en: 'Qanun Drift', ar: 'نسيم القانون' },
+  { src: 'audio/aps-santur-stillness.mp3', en: 'Santur Stillness', ar: 'سكون السنطور' }
+];
+let trackIndex = 0;
+function currentTrack(){ return audioEl.getAttribute('src') || TRACKS[0].src; }
+function trackName(src){
+  const t = TRACKS.find(x => x.src === src) || TRACKS.find(x => src.endsWith(x.src));
+  return t ? (lang === 'ar' ? t.ar : t.en) : '';
+}
+let npTimer;
+function showNowPlaying(name){
+  const el = $('#now-playing');
+  if (!name) return;
+  el.textContent = (lang === 'ar' ? 'الآن: ' : 'Now playing: ') + name;
+  el.classList.add('show');
+  clearTimeout(npTimer);
+  npTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function setTrack(src, play){
+  if (currentTrack() === src) return;
+  const wasPlaying = playing || play;
+  audioEl.setAttribute('src', src);
+  audioEl.load();
+  trackIndex = Math.max(0, TRACKS.findIndex(x => x.src === src));
+  if (wasPlaying) { muted = false; startAudio(); }
+  showNowPlaying(trackName(src));
+}
+$('#track-next').onclick = () => {
+  trackIndex = (trackIndex + 1) % TRACKS.length;
+  setTrack(TRACKS[trackIndex].src, true);
+};
+window.__APS_SET_TRACK = (src) => { if (src && currentTrack() !== src) setTrack(src, playing); };
+// If a track fails to load, fall back to the first track so the site never goes silent.
+audioEl.addEventListener('error', () => {
+  if (currentTrack() !== TRACKS[0].src) { setTrack(TRACKS[0].src, true); }
+});
 audioEl.volume = 0.35;
 // Music is on by default.
 startAudio();

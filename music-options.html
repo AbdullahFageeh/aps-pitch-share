@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient music options · Arab Psychedelic Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f7efe0;--ink:#1e1633;--violet:#6a4cff;--sage:#208572;--rose:#c35069;--saffron:#ffbf3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:56px 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--violet)}
+.top a{color:inherit}
+.kicker{display:inline-block;margin-top:34px;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 10px}
+.ar{direction:rtl;font-family:'Amiri',serif;font-size:28px;color:var(--sage);margin:0 0 14px}
+.lede{font-size:18px;max-width:720px;color:#3c3552}
+.note{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;box-shadow:5px 6px 0 var(--violet);margin:26px 0 10px;font-size:15px}
+.list{display:grid;gap:18px;margin-top:28px}
+.track{display:grid;grid-template-columns:72px 1fr;gap:18px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:7px 8px 0 var(--ink)}
+.num{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;border:3px solid var(--ink)}
+.t1 .num{background:var(--saffron)}.t2 .num{background:var(--sage);color:#fff}.t3 .num{background:var(--rose);color:#fff}.t4 .num{background:var(--violet);color:#fff}.t5 .num{background:#cfd8ff}
+.track h2{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
+.track .ar-name{font-family:'Amiri',serif;color:var(--sage);font-size:19px;margin:0}
+.track p{margin:6px 0 0;font-size:15px;color:#3c3552}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.tag{font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--sand)}
+.tag.default{background:var(--saffron)}
+audio{width:100%;margin-top:12px}
+.foot{margin-top:34px;font-size:14px;color:#5b5470}
+@media (max-width:620px){.track{grid-template-columns:1fr}.num{width:48px;height:48px;font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>Arab Psychedelic Society</span><a href="./">← Back to the website</a></div>
+ <span class="kicker">Ambient music</span>
+ <h1>Five original tracks to choose from.</h1>
+ <p class="ar">خمسة مقاطع موسيقية أصلية للاختيار من بينها</p>
+ <p class="lede">Every track is instrumental, culturally rooted, and made for this draft. The website plays one by default; APS can pick a different one in the control panel, or keep the track switcher that visitors see.</p>
+ <div class="note"><strong>How to change the default:</strong> control panel → Site settings → Ambient track. Visitors can also step through the tracks with the ⏭ button next to the sound toggle.</div>
+
+ <div class="list" id="list">
+  <article class="track t1">
+   <div class="num">1</div>
+   <div>
+    <h2>Oud &amp; Ney</h2>
+    <p class="ar-name" dir="rtl">عود وناي</p>
+    <p>Warm oud melody with a soft ney and a gentle frame-drum pulse. The current track on the site.</p>
+    <div class="tags"><span class="tag default">Default on the site</span><span class="tag">Oud · Ney · Frame drum</span><span class="tag">Warm, grounded</span><span class="tag">2:30</span></div>
+    <audio controls preload="metadata" src="audio/aps-ambient.mp3"></audio>
+   </div>
+  </article>
+  <article class="track t2">
+   <div class="num">2</div>
+   <div>
+    <h2>Hijaz Dawn</h2>
+    <p class="ar-name" dir="rtl">فجر الحجاز</p>
+    <p>Solo oud phrases answered by an airy ney over a low string drone. Slow, meditative, 62 BPM.</p>
+    <div class="tags"><span class="tag">Hijaz maqam</span><span class="tag">Oud · Ney · Strings</span><span class="tag">Meditative</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-hijaz-dawn.mp3"></audio>
+   </div>
+  </article>
+  <article class="track t3">
+   <div class="num">3</div>
+   <div>
+    <h2>Desert Dusk</h2>
+    <p class="ar-name" dir="rtl">غروب الصحراء</p>
+    <p>Lyrical oud over a steady daf frame drum and riq, with a warm cello drone and distant ney. Hypnotic, 84 BPM.</p>
+    <div class="tags"><span class="tag">Rast maqam</span><span class="tag">Oud · Daf · Riq · Cello</span><span class="tag">Golden, hypnotic</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-desert-dusk.mp3"></audio>
+   </div>
+  </article>
+  <article class="track t4">
+   <div class="num">4</div>
+   <div>
+    <h2>Qanun Drift</h2>
+    <p class="ar-name" dir="rtl">نسيم القانون</p>
+    <p>Shimmering qanun arpeggios floating over soft pads. Airy and hopeful, 70 BPM.</p>
+    <div class="tags"><span class="tag">Bayati maqam</span><span class="tag">Qanun · Pads</span><span class="tag">Airy, hopeful</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-qanun-drift.mp3"></audio>
+   </div>
+  </article>
+  <article class="track t5">
+   <div class="num">5</div>
+   <div>
+    <h2>Santur Stillness</h2>
+    <p class="ar-name" dir="rtl">سكون السنطور</p>
+    <p>Delicate santur notes and a long ney tone over a soft string pad. Quiet and inward, 60 BPM.</p>
+    <div class="tags"><span class="tag">Saba maqam</span><span class="tag">Santur · Ney · Strings</span><span class="tag">Quiet, inward</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-santur-stillness.mp3"></audio>
+   </div>
+  </article>
+ </div>
+ <p class="foot">All tracks are original, generated for this draft. Each loops with a soft fade so the site can play it continuously.</p>
+</main>
+<script>
+document.querySelectorAll('audio').forEach(function (a) {
+  a.addEventListener('play', function () {
+    document.querySelectorAll('audio').forEach(function (b) { if (b !== a) b.pause(); });
+  });
+});
+</script>
+</body>
+</html>
