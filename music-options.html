@@ -16,18 +16,22 @@ main{max-width:980px;margin:0 auto;padding:56px 22px 80px}
 .kicker{display:inline-block;margin-top:34px;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff}
 h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 10px}
 .ar{direction:rtl;font-family:'Amiri',serif;font-size:28px;color:var(--sage);margin:0 0 14px}
-.lede{font-size:18px;max-width:720px;color:#3c3552}
+.lede{font-size:18px;max-width:740px;color:#3c3552}
 .note{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;box-shadow:5px 6px 0 var(--violet);margin:26px 0 10px;font-size:15px}
-.list{display:grid;gap:18px;margin-top:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:sticky;top:0;background:var(--sand);padding:10px 0;z-index:2}
+.filters button{font:inherit;font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff}
+.list{display:grid;gap:18px;margin-top:8px}
 .track{display:grid;grid-template-columns:72px 1fr;gap:18px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:7px 8px 0 var(--ink)}
 .num{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;border:3px solid var(--ink)}
-.t1 .num{background:var(--saffron)}.t2 .num{background:var(--sage);color:#fff}.t3 .num{background:var(--rose);color:#fff}.t4 .num{background:var(--violet);color:#fff}.t5 .num{background:#cfd8ff}
+.name-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .track h2{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
-.track .ar-name{font-family:'Amiri',serif;color:var(--sage);font-size:19px;margin:0}
+.ar-name{font-family:'Amiri',serif;color:var(--sage);font-size:20px}
 .track p{margin:6px 0 0;font-size:15px;color:#3c3552}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .tag{font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--sand)}
 .tag.default{background:var(--saffron)}
+.tag.mood{background:#fff}
 audio{width:100%;margin-top:12px}
 .foot{margin-top:34px;font-size:14px;color:#5b5470}
 @media (max-width:620px){.track{grid-template-columns:1fr}.num{width:48px;height:48px;font-size:17px}}
@@ -37,71 +41,119 @@ audio{width:100%;margin-top:12px}
 <main>
  <div class="top"><span>Arab Psychedelic Society</span><a href="./">← Back to the website</a></div>
  <span class="kicker">Ambient music</span>
- <h1>Five original tracks to choose from.</h1>
- <p class="ar">خمسة مقاطع موسيقية أصلية للاختيار من بينها</p>
- <p class="lede">Every track is instrumental, culturally rooted, and made for this draft. The website plays one by default; APS can pick a different one in the control panel, or keep the track switcher that visitors see.</p>
- <div class="note"><strong>How to change the default:</strong> control panel → Site settings → Ambient track. Visitors can also step through the tracks with the ⏭ button next to the sound toggle.</div>
-
+ <h1>Ten tracks, four moods.</h1>
+ <p class="ar">عشرة مقاطع، أربعة أجواء</p>
+ <p class="lede">Qanun Drift is the default. The others deliberately go in different directions: bright and joyful, modern electronic, rhythmic and festive, and very quiet. Pick one for the site in the control panel, or leave the ⏭ switcher for visitors.</p>
+ <div class="note"><strong>How to change the default:</strong> control panel → Site settings → Ambient track. Visitors can step through the tracks with the ⏭ button next to the sound toggle.</div>
+ <div class="filters" id="filters">
+  <button data-m="all" class="on">All 10</button>
+  <button data-m="bright">Bright</button>
+  <button data-m="modern">Modern</button>
+  <button data-m="rhythmic">Rhythmic</button>
+  <button data-m="calm">Calm</button>
+ </div>
  <div class="list" id="list">
-  <article class="track t1">
-   <div class="num">1</div>
+  <article class="track" data-mood="bright">
+   <div class="num" style="background:#ffbf3c;">1</div>
    <div>
-    <h2>Oud &amp; Ney</h2>
-    <p class="ar-name" dir="rtl">عود وناي</p>
-    <p>Warm oud melody with a soft ney and a gentle frame-drum pulse. The current track on the site.</p>
-    <div class="tags"><span class="tag default">Default on the site</span><span class="tag">Oud · Ney · Frame drum</span><span class="tag">Warm, grounded</span><span class="tag">2:30</span></div>
-    <audio controls preload="metadata" src="audio/aps-ambient.mp3"></audio>
-   </div>
-  </article>
-  <article class="track t2">
-   <div class="num">2</div>
-   <div>
-    <h2>Hijaz Dawn</h2>
-    <p class="ar-name" dir="rtl">فجر الحجاز</p>
-    <p>Solo oud phrases answered by an airy ney over a low string drone. Slow, meditative, 62 BPM.</p>
-    <div class="tags"><span class="tag">Hijaz maqam</span><span class="tag">Oud · Ney · Strings</span><span class="tag">Meditative</span><span class="tag">1:40</span></div>
-    <audio controls preload="metadata" src="audio/aps-hijaz-dawn.mp3"></audio>
-   </div>
-  </article>
-  <article class="track t3">
-   <div class="num">3</div>
-   <div>
-    <h2>Desert Dusk</h2>
-    <p class="ar-name" dir="rtl">غروب الصحراء</p>
-    <p>Lyrical oud over a steady daf frame drum and riq, with a warm cello drone and distant ney. Hypnotic, 84 BPM.</p>
-    <div class="tags"><span class="tag">Rast maqam</span><span class="tag">Oud · Daf · Riq · Cello</span><span class="tag">Golden, hypnotic</span><span class="tag">1:40</span></div>
-    <audio controls preload="metadata" src="audio/aps-desert-dusk.mp3"></audio>
-   </div>
-  </article>
-  <article class="track t4">
-   <div class="num">4</div>
-   <div>
-    <h2>Qanun Drift</h2>
-    <p class="ar-name" dir="rtl">نسيم القانون</p>
+    <div class="name-row"><h2>Qanun Drift</h2><span class="ar-name" dir="rtl">نسيم القانون</span></div>
     <p>Shimmering qanun arpeggios floating over soft pads. Airy and hopeful, 70 BPM.</p>
-    <div class="tags"><span class="tag">Bayati maqam</span><span class="tag">Qanun · Pads</span><span class="tag">Airy, hopeful</span><span class="tag">1:40</span></div>
+    <div class="tags"><span class="tag default">★ Default on the site</span><span class="tag mood">Bright</span><span class="tag">Bayati maqam · Qanun · Pads</span><span class="tag">1:40</span></div>
     <audio controls preload="metadata" src="audio/aps-qanun-drift.mp3"></audio>
    </div>
   </article>
-  <article class="track t5">
-   <div class="num">5</div>
+  <article class="track" data-mood="bright">
+   <div class="num" style="background:#ffbf3c;">2</div>
    <div>
-    <h2>Santur Stillness</h2>
-    <p class="ar-name" dir="rtl">سكون السنطور</p>
+    <div class="name-row"><h2>Sunrise</h2><span class="ar-name" dir="rtl">شروق</span></div>
+    <p>A joyful qanun melody with rhythmic oud, light daf and soft handclaps. Optimistic morning energy, 96 BPM.</p>
+    <div class="tags"><span class="tag mood">Bright</span><span class="tag">Major feel · Qanun · Oud · Daf</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-sunrise.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="modern">
+   <div class="num" style="background:#6a4cff;color:#fff;">3</div>
+   <div>
+    <div class="name-row"><h2>Souq Nights</h2><span class="ar-name" dir="rtl">ليالي السوق</span></div>
+    <p>Modern downtempo electronic: soft darbuka groove, deep sub bass and a catchy qanun hook. Night city warmth, 92 BPM.</p>
+    <div class="tags"><span class="tag mood">Modern</span><span class="tag">Downtempo electronic · Darbuka · Sub bass</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-souq-nights.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="modern">
+   <div class="num" style="background:#6a4cff;color:#fff;">4</div>
+   <div>
+    <div class="name-row"><h2>Lo-fi Majlis</h2><span class="ar-name" dir="rtl">مجلس لو-فاي</span></div>
+    <p>Cozy lo-fi hip-hop: dusty oud loop, Rhodes chords, vinyl crackle and a laid-back beat. Evening majlis, 82 BPM.</p>
+    <div class="tags"><span class="tag mood">Modern</span><span class="tag">Lo-fi hip-hop · Oud · Rhodes</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-lofi-majlis.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="rhythmic">
+   <div class="num" style="background:#c35069;color:#fff;">5</div>
+   <div>
+    <div class="name-row"><h2>Desert Dusk</h2><span class="ar-name" dir="rtl">غروب الصحراء</span></div>
+    <p>Lyrical oud over a steady daf and riq, warm cello drone and a distant ney. Hypnotic, 84 BPM.</p>
+    <div class="tags"><span class="tag mood">Rhythmic</span><span class="tag">Rast maqam · Oud · Daf · Riq</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-desert-dusk.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="rhythmic">
+   <div class="num" style="background:#c35069;color:#fff;">6</div>
+   <div>
+    <div class="name-row"><h2>Bazaar Pulse</h2><span class="ar-name" dir="rtl">نبض السوق</span></div>
+    <p>Festive percussion groove with a playful oud riff and qanun fills. Market energy, warm and friendly, 112 BPM.</p>
+    <div class="tags"><span class="tag mood">Rhythmic</span><span class="tag">Hijaz · Darbuka · Tabl · Claps</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-bazaar-pulse.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="calm">
+   <div class="num" style="background:#cfd8ff;">7</div>
+   <div>
+    <div class="name-row"><h2>Oud & Ney</h2><span class="ar-name" dir="rtl">عود وناي</span></div>
+    <p>Warm oud melody with a soft ney and a gentle frame-drum pulse. The first track made for the site.</p>
+    <div class="tags"><span class="tag mood">Calm</span><span class="tag">Oud · Ney · Frame drum</span><span class="tag">2:30</span></div>
+    <audio controls preload="metadata" src="audio/aps-ambient.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="calm">
+   <div class="num" style="background:#cfd8ff;">8</div>
+   <div>
+    <div class="name-row"><h2>Hijaz Dawn</h2><span class="ar-name" dir="rtl">فجر الحجاز</span></div>
+    <p>Solo oud phrases answered by an airy ney over a low string drone. Slow and meditative, 62 BPM.</p>
+    <div class="tags"><span class="tag mood">Calm</span><span class="tag">Hijaz maqam · Oud · Ney · Strings</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-hijaz-dawn.mp3"></audio>
+   </div>
+  </article>
+  <article class="track" data-mood="calm">
+   <div class="num" style="background:#cfd8ff;">9</div>
+   <div>
+    <div class="name-row"><h2>Santur Stillness</h2><span class="ar-name" dir="rtl">سكون السنطور</span></div>
     <p>Delicate santur notes and a long ney tone over a soft string pad. Quiet and inward, 60 BPM.</p>
-    <div class="tags"><span class="tag">Saba maqam</span><span class="tag">Santur · Ney · Strings</span><span class="tag">Quiet, inward</span><span class="tag">1:40</span></div>
+    <div class="tags"><span class="tag mood">Calm</span><span class="tag">Saba maqam · Santur · Ney · Strings</span><span class="tag">1:40</span></div>
     <audio controls preload="metadata" src="audio/aps-santur-stillness.mp3"></audio>
    </div>
   </article>
+  <article class="track" data-mood="calm">
+   <div class="num" style="background:#cfd8ff;">10</div>
+   <div>
+    <div class="name-row"><h2>Night Window</h2><span class="ar-name" dir="rtl">نافذة الليل</span></div>
+    <p>Minimal felt piano with a faint, distant oud. Quiet, reflective, late night. No percussion, 66 BPM.</p>
+    <div class="tags"><span class="tag mood">Calm</span><span class="tag">Piano-led · Distant oud · Pad</span><span class="tag">1:40</span></div>
+    <audio controls preload="metadata" src="audio/aps-night-window.mp3"></audio>
+   </div>
+  </article>
  </div>
- <p class="foot">All tracks are original, generated for this draft. Each loops with a soft fade so the site can play it continuously.</p>
+ <p class="foot">All tracks are original, generated for this draft, and loudness-matched so switching between them feels even. Each loops with a soft fade.</p>
 </main>
 <script>
-document.querySelectorAll('audio').forEach(function (a) {
-  a.addEventListener('play', function () {
-    document.querySelectorAll('audio').forEach(function (b) { if (b !== a) b.pause(); });
-  });
-});
+const buttons=document.querySelectorAll('#filters button');
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.classList.toggle('on',x===b));
+  const m=b.dataset.m;
+  document.querySelectorAll('.track').forEach(t=>{t.style.display=(m==='all'||t.dataset.mood===m)?'':'none';});
+}));
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause();})));
 </script>
 </body>
 </html>

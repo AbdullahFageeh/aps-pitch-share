@@ -387,7 +387,7 @@ h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.1;margin-b
 </footer>
 
 <!-- Ambient loop: original oud, ney and frame-drum track generated for this mock-up -->
-<audio id="ambient-audio" preload="auto" loop src="audio/aps-ambient.mp3"></audio>
+<audio id="ambient-audio" preload="auto" loop src="audio/aps-qanun-drift.mp3"></audio>
 
 <script>
 const PH = t => `<span class="ph">${t}</span>`;
@@ -601,11 +601,16 @@ const firstGesture = (e) => { if (e && e.target && e.target.closest && e.target.
 ['pointerdown','keydown','touchstart'].forEach(ev => window.addEventListener(ev, firstGesture, { passive: true }));
 window.__APS_SET_MUSIC = (on) => { muted = !on; if (on) startAudio(); else stopAudio(false); };
 const TRACKS = [
-  { src: 'audio/aps-ambient.mp3', en: 'Oud & Ney', ar: 'عود وناي' },
-  { src: 'audio/aps-hijaz-dawn.mp3', en: 'Hijaz Dawn', ar: 'فجر الحجاز' },
-  { src: 'audio/aps-desert-dusk.mp3', en: 'Desert Dusk', ar: 'غروب الصحراء' },
   { src: 'audio/aps-qanun-drift.mp3', en: 'Qanun Drift', ar: 'نسيم القانون' },
-  { src: 'audio/aps-santur-stillness.mp3', en: 'Santur Stillness', ar: 'سكون السنطور' }
+  { src: 'audio/aps-sunrise.mp3', en: 'Sunrise', ar: 'شروق' },
+  { src: 'audio/aps-souq-nights.mp3', en: 'Souq Nights', ar: 'ليالي السوق' },
+  { src: 'audio/aps-lofi-majlis.mp3', en: 'Lo-fi Majlis', ar: 'مجلس لو-فاي' },
+  { src: 'audio/aps-desert-dusk.mp3', en: 'Desert Dusk', ar: 'غروب الصحراء' },
+  { src: 'audio/aps-bazaar-pulse.mp3', en: 'Bazaar Pulse', ar: 'نبض السوق' },
+  { src: 'audio/aps-hijaz-dawn.mp3', en: 'Hijaz Dawn', ar: 'فجر الحجاز' },
+  { src: 'audio/aps-santur-stillness.mp3', en: 'Santur Stillness', ar: 'سكون السنطور' },
+  { src: 'audio/aps-night-window.mp3', en: 'Night Window', ar: 'نافذة الليل' },
+  { src: 'audio/aps-ambient.mp3', en: 'Oud & Ney', ar: 'عود وناي' }
 ];
 let trackIndex = 0;
 function currentTrack(){ return audioEl.getAttribute('src') || TRACKS[0].src; }
